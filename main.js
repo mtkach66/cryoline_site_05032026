@@ -2,7 +2,7 @@
   'use strict';
 
   window.TC_CONFIG = window.TC_CONFIG || {
-    ymId: null,
+    ymId: 114867903,
     leadEndpoint: ''
   };
 
