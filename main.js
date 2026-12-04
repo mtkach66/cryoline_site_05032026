@@ -3,8 +3,37 @@
 
   window.TC_CONFIG = window.TC_CONFIG || {
     ymId: 114867903,
-    leadEndpoint: ''
+    leadEndpoint: 'https://api.techno-core.pro/lead'
   };
+
+  // ── UTM PERSISTENCE ────────────────────────────────────────────────────
+  const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  function saveCurrentUtm() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const found = {};
+      UTM_KEYS.forEach((k) => {
+        const val = params.get(k);
+        if (val) found[k] = val;
+      });
+      if (Object.keys(found).length > 0) {
+        sessionStorage.setItem('tc_utm', JSON.stringify(found));
+      }
+    } catch (_) {}
+  }
+
+  function getSavedUtm() {
+    try {
+      const raw = sessionStorage.getItem('tc_utm');
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  saveCurrentUtm();
 
   const root = document.documentElement;
   const themeBtn = document.getElementById('themeToggle');
@@ -361,16 +390,23 @@
 
       if (window.TC_CONFIG.leadEndpoint) {
         if (submitBtn) submitBtn.disabled = true;
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timerId = controller ? setTimeout(() => controller.abort(), 12000) : null;
         try {
+          const websiteVal = (form.querySelector('[name="website"]')?.value || '').trim();
           const resp = await fetch(window.TC_CONFIG.leadEndpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: controller ? controller.signal : undefined,
             body: JSON.stringify({
               name: nameVal,
               contact: contactVal,
               platform: platformVal,
               message: messageVal,
-              page: window.location.href
+              page: window.location.href,
+              pageTitle: form.getAttribute('data-page') || document.title,
+              utm: getSavedUtm(),
+              website: websiteVal
             })
           });
           if (!resp.ok) throw new Error('HTTP ' + resp.status);
@@ -381,6 +417,7 @@
         } catch (_) {
           // Fallback to mailto + copy below
         } finally {
+          if (timerId) clearTimeout(timerId);
           if (submitBtn) submitBtn.disabled = false;
         }
       }
