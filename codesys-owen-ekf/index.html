@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Программирование ПЛК Codesys 3.5, ОВЕН и EKF PRO-Logic — ТЕХНО.Core</title>
+<meta name="description" content="Разработка программ для контроллеров на Codesys 3.5, ОВЕН (ПЛК210, ПЛК200, ПЛК110, ПР100, ПР102, ПР200) и EKF PRO-Logic на языках ST, FBD и LD.">
+<link rel="canonical" href="https://techno-core.pro/codesys-owen-ekf/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://techno-core.pro/codesys-owen-ekf/">
+<meta property="og:site_name" content="ТЕХНО.Core">
+<meta property="og:title" content="Программирование Codesys 3.5, ОВЕН и EKF PRO-Logic — ТЕХНО.Core">
+<meta property="og:description" content="Программы ПЛК, модульные библиотеки ST для Owen Logic, АВР на 2–3 ввода, насосные станции и очистные сооружения.">
+<meta property="og:image" content="https://techno-core.pro/og-image.png">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#0078c8">
+<meta name="color-scheme" content="light dark">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://techno-core.pro/" },
+    { "@type": "ListItem", "position": 2, "name": "Codesys 3.5, ОВЕН и EKF", "item": "https://techno-core.pro/codesys-owen-ekf/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Программирование контроллеров Codesys 3.5, ОВЕН и EKF PRO-Logic",
+  "provider": { "@type": "Organization", "name": "ТЕХНО.Core", "url": "https://techno-core.pro" },
+  "areaServed": "RU",
+  "description": "Разработка алгоритмов на ST, FBD и LD для ПЛК210/200/110, программируемых реле ОВЕН ПР100/ПР102/ПР200 в Owen Logic и контроллеров EKF PRO-Logic."
+}
+</script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'%3E%3Cpath d='M14 2H54L66 14V54L54 66H14L2 54V14Z' stroke='%234b5c6b' stroke-width='2.4' fill='%23f5f6f8'/%3E%3Crect x='17' y='17' width='34' height='34' rx='3' stroke='%234b5c6b' stroke-width='1.8' fill='rgba(0,120,200,0.08)'/%3E%3Ccircle cx='34' cy='34' r='6.5' fill='%230078c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script src="//code.jivo.ru/widget/RsInld6qUi" async></script>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Основная навигация">
+  <a class="nav-logo" href="../"><span class="logo-pair"><picture class="logo-light-theme"><source srcset="../img/logo-light.webp" type="image/webp"><img class="logo-img" src="../img/logo-light.png" alt="ТЕХНО.Core"></picture><picture class="logo-dark-theme"><source srcset="../img/logo-dark.webp" type="image/webp"><img class="logo-img" src="../img/logo-dark.png" alt="ТЕХНО.Core"></picture></span></a>
+  <ul class="nav-links"><li><a href="../#services">Услуги</a></li><li><a href="#platforms">Платформы</a></li><li><a href="#cases">Кейсы</a></li><li><a href="#contact">Заявка</a></li></ul>
+  <div class="nav-actions">
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+    <button type="button" class="nav-burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../">Главная</a><a href="#platforms">Платформы</a><a href="#cases">Кейсы</a><a href="#contact">Заявка</a></div>
+
+<main>
+  <header class="sub-hero">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="../">Главная</a><span>/</span><span>Codesys 3.5, ОВЕН и EKF PRO-Logic</span></nav>
+      <h1 class="sub-hero-title">Программирование Codesys 3.5, контроллеров ОВЕН и EKF PRO-Logic</h1>
+      <p class="sub-hero-desc">
+        Разрабатываем надёжные алгоритмы для ПЛК и программируемых реле в средах CODESYS 3.5, Owen Logic и PRO-Logic master. Специализируемся на насосных станциях, очистных сооружениях, АВР, вентиляции, холоде и модернизации действующих щитов.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Заказать разработку ПО</a>
+        <a href="https://max.ru/id660405199942_biz" target="_blank" rel="noopener" class="btn-max">Написать в MAX</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="platforms" class="section-block section-alt-a">
+    <div class="container">
+      <div class="section-header reveal"><div><div class="section-tag">// 01 — Среды</div><h2 class="section-title">Поддерживаемые линейки оборудования</h2></div><div class="section-num" aria-hidden="true">01</div></div>
+      <div class="sub-grid">
+        <article class="sub-card reveal">
+          <h3 class="sub-card-title">ОВЕН и CODESYS 3.5</h3>
+          <p>Проектируем и отлаживаем ПО для всей линейки контроллеров и реле ОВЕН с полным соблюдением ограничений среды.</p>
+          <ul class="sub-list">
+            <li>ПЛК210, ПЛК200, ПЛК110, ПЛК160 в среде CODESYS 3.5</li>
+            <li>ПР100, ПР102, ПР200 + модули расширения ПРМ-24 в Owen Logic (ST/FBD)</li>
+            <li>Интеграция с панелями ОВЕН СП315-Р / СП307 и сетью Modbus TCP/RTU</li>
+          </ul>
+        </article>
+        <article class="sub-card reveal">
+          <h3 class="sub-card-title">EKF PRO-Logic и другие среды МЭК 61131-3</h3>
+          <p>Разработка программ для промышленных реле и ПЛК EKF (серии F100/F200, модули расширения) с полной документацией и проверкой в симуляторе.</p>
+          <ul class="sub-list">
+            <li>Автоматы состояний на FBD и LD без гонок и круговых блокировок</li>
+            <li>Энергонезависимые уставки в V-регистрах, контроль отказов оборудования</li>
+            <li>Таблицы компонентов, сценарии стендовой проверки и инструкции для ПНР</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" class="section-block section-alt-b">
+    <div class="container">
+      <div class="section-header reveal"><div><div class="section-tag">// 02 — Реализованные кейсы</div><h2 class="section-title">Примеры программных разработок</h2></div><div class="section-num" aria-hidden="true">02</div></div>
+      <div class="case-grid">
+        <article class="case-card reveal">
+          <div class="case-meta">ОВЕН ПР100 · Owen Logic (ST) · Автоматика АВР</div>
+          <h3 class="case-title">АВР 2 ввода + секционный контактор с безударным переходом «Ручной ↔ Авто»</h3>
+          <p class="case-body">Реализован функциональный блок `fb_AVR_2Sec_V14` с замораживанием выходных команд при переключении режима, переносом квитирования на отдельную кнопку `di13`, фильтрацией обратных связей `KM1–KM3` и проверкой по 20 сценариям.</p>
+        </article>
+        <article class="case-card reveal">
+          <div class="case-meta">ОВЕН ПР102 + ПРМ-24 · Owen Logic (ST)</div>
+          <h3 class="case-title">Библиотека из 7 функциональных блоков для станции водоочистки ИНС-1</h3>
+          <p class="case-body">Написана библиотека блоков (`fb_Filter`, `fb_Level3`, `fb_Level2`, `fb_Foam4`, `fb_Supervisor`, `fb_Pump`, `fb_ExtPermit`) с разносом пусков насосов, контролем уровней и пены, а также подготовлена подробная инструкция по обвязке.</p>
+        </article>
+        <article class="case-card reveal">
+          <div class="case-meta">EKF PRO-Logic · АВР 2 ввода + ДГУ</div>
+          <h3 class="case-title">Алгоритм АВР на 3 источника с охлаждением ДГУ и стендовой проверкой</h3>
+          <p class="case-body">Создан детерминированный автомат состояний (S0–S5) в одной главной программе, блокировка по подтверждённому положению автоматов, 3 попытки пуска ДГУ, режим охлаждения и 10 проверочных сценариев симулятора.</p>
+        </article>
+        <article class="case-card reveal">
+          <div class="case-meta">Ливневые очистные сооружения · ОВЕН ПЛК</div>
+          <h3 class="case-title">Управление насосами и панелью оператора очистных сооружений</h3>
+          <p class="case-body">Разработаны управляющая программа контроллера ОВЕН и экраны оператора HMI для контроля уровней, работы насосного оборудования, блокировок и аварийной сигнализации.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section-block section-alt-c">
+    <div class="container">
+      <div class="section-header reveal"><div><div class="section-tag">// 03 — Заявка</div><h2 class="section-title">Оценить разработку для ОВЕН, Codesys или EKF</h2></div><div class="section-num" aria-hidden="true">03</div></div>
+      <div class="lead-form-card reveal" style="margin-top:0;">
+        <form class="lead-form" data-page="Codesys / ОВЕН / EKF" novalidate>
+          <div class="form-grid">
+            <div class="form-field"><label for="leadName">Имя / предприятие</label><input id="leadName" name="name" type="text" placeholder="Имя и компания"></div>
+            <div class="form-field"><label for="leadContact">Телефон или Email</label><input id="leadContact" name="contact" type="text" required placeholder="+7 ... или почта"></div>
+            <div class="form-field"><label for="leadPlatform">Контроллер</label><select id="leadPlatform" name="platform"><option value="ОВЕН ПЛК210 / ПЛК200 (Codesys 3.5)">ОВЕН ПЛК (Codesys 3.5)</option><option value="ОВЕН ПР100 / ПР102 / ПР200 (Owen Logic)">ОВЕН ПР (Owen Logic)</option><option value="EKF PRO-Logic">EKF PRO-Logic</option><option value="Другой ПЛК на Codesys 3.5">Другой ПЛК на Codesys 3.5</option></select></div>
+            <div class="form-field form-field-full"><label for="leadMessage">Задача</label><textarea id="leadMessage" name="message" required placeholder="Модель контроллера, перечень сигналов или описание техпроцесса"></textarea></div>
+          </div>
+          <label class="form-checkbox"><input type="checkbox" name="consent" checked required><span>Согласен на обработку персональных данных в соответствии с <a href="../privacy/">политикой конфиденциальности</a>.</span></label>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Отправить заявку</button>
+            <a href="tel:+79222094545" class="btn-outline">+7 (922) 209-45-45</a>
+            <a href="https://max.ru/id660405199942_biz" target="_blank" rel="noopener" class="btn-max">Написать в MAX</a>
+          </div>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="directions-strip reveal"><span class="directions-label">Другие услуги:</span><a href="../migration-siemens/" class="directions-link">Перенос с Siemens</a><a href="../regul-astra-ide/" class="directions-link">Regul · Astra.IDE</a><a href="../siemens-tia-portal/" class="directions-link">Siemens TIA Portal</a><a href="../plc-recovery/" class="directions-link">Восстановление ПЛК</a><a href="../hmi-scada/" class="directions-link">HMI / SCADA</a><a href="../eplan-schemes/" class="directions-link">Схемы EPLAN P8</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="container"><div class="footer-top"><a class="nav-logo footer-logo" href="../"><span class="logo-pair"><picture class="logo-light-theme"><source srcset="../img/logo-light.webp" type="image/webp"><img class="logo-img" src="../img/logo-light.png" alt="ТЕХНО.Core"></picture><picture class="logo-dark-theme"><source srcset="../img/logo-dark.webp" type="image/webp"><img class="logo-img" src="../img/logo-dark.png" alt="ТЕХНО.Core"></picture></span></a><nav class="footer-nav"><a href="../">Главная</a><a href="../migration-siemens/">Перенос с Siemens</a><a href="../regul-astra-ide/">Regul</a><a href="../siemens-tia-portal/">TIA Portal</a><a href="../plc-recovery/">Восстановление ПЛК</a><a href="../hmi-scada/">HMI / SCADA</a><a href="../eplan-schemes/">EPLAN P8</a><a href="../privacy/">Политика ПДн</a></nav></div><div class="footer-inner"><div class="footer-copy">© 2026 ООО «Технологическое ядро» · ТЕХНО.Core</div><div class="footer-copy"><a href="mailto:tretyakov@m8082848.ru">tretyakov@m8082848.ru</a></div></div></div></footer>
+<div class="cookie-bar" id="cookieBar"><div class="cookie-bar-text">Сайт использует файлы cookie и аналитику. Подробнее в <a href="../privacy/">политике конфиденциальности</a>.</div><button type="button" class="copy-mini-btn" id="cookieAccept">Понятно</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../main.js" defer></script>
+</body>
+</html>

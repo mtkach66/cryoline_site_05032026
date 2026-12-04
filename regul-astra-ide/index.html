@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Программирование ПЛК Regul в среде Astra.IDE — ТЕХНО.Core</title>
+<meta name="description" content="Разработка и доработка программ для российских промышленных контроллеров Regul RX в среде Astra.IDE. Конфигурация модулей I/O, ST/FBD/LAD, Modbus RTU/TCP, визуализация и пусконаладка.">
+<link rel="canonical" href="https://techno-core.pro/regul-astra-ide/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://techno-core.pro/regul-astra-ide/">
+<meta property="og:site_name" content="ТЕХНО.Core">
+<meta property="og:title" content="Программирование контроллеров Regul в Astra.IDE — ТЕХНО.Core">
+<meta property="og:description" content="Полный цикл разработки ПО для ПЛК REGUL RX в Astra.IDE: от аудита ТЗ и конфигурации шасси до стендовых испытаний и пусконаладки.">
+<meta property="og:image" content="https://techno-core.pro/og-image.png">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#0078c8">
+<meta name="color-scheme" content="light dark">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://techno-core.pro/" },
+    { "@type": "ListItem", "position": 2, "name": "Regul / Astra.IDE", "item": "https://techno-core.pro/regul-astra-ide/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Программирование контроллеров Regul в среде Astra.IDE",
+  "provider": { "@type": "Organization", "name": "ТЕХНО.Core", "url": "https://techno-core.pro" },
+  "areaServed": "RU",
+  "description": "Конфигурирование ПЛК REGUL RX, программирование на FBD, LAD и ST (МЭК 61131-3), настройка Modbus RTU/TCP и RS-485, тестирование и передача исходного кода."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Какие задачи решаются на контроллерах Regul в среде Astra.IDE?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Насосные станции, вентиляция и тепловые пункты, холодильные и криогенные установки, АВР, технологические линии, а также проекты импортозамещения при переносе с Siemens S7-300/1200/1500."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Передаются ли заказчику исходные проекты Astra.IDE?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. По завершении работ заказчик получает архив проекта Astra.IDE с комментариями, понятными именами переменных, описанием алгоритма, таблицей сигналов и инструкцией для эксплуатации."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'%3E%3Cpath d='M14 2H54L66 14V54L54 66H14L2 54V14Z' stroke='%234b5c6b' stroke-width='2.4' fill='%23f5f6f8'/%3E%3Crect x='17' y='17' width='34' height='34' rx='3' stroke='%234b5c6b' stroke-width='1.8' fill='rgba(0,120,200,0.08)'/%3E%3Ccircle cx='34' cy='34' r='6.5' fill='%230078c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script src="//code.jivo.ru/widget/RsInld6qUi" async></script>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Основная навигация">
+  <a class="nav-logo" href="../" aria-label="ТЕХНО.Core — На главную">
+    <span class="logo-pair">
+      <picture class="logo-light-theme"><source srcset="../img/logo-light.webp" type="image/webp"><img class="logo-img" src="../img/logo-light.png" alt="ТЕХНО.Core"></picture>
+      <picture class="logo-dark-theme"><source srcset="../img/logo-dark.webp" type="image/webp"><img class="logo-img" src="../img/logo-dark.png" alt="ТЕХНО.Core"></picture>
+    </span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../#services">Услуги</a></li>
+    <li><a href="#scope">Состав работ</a></li>
+    <li><a href="#faq">Вопросы</a></li>
+    <li><a href="#contact">Заявка</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+    <button type="button" class="nav-burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../">Главная</a>
+  <a href="#scope">Состав работ</a>
+  <a href="#faq">Вопросы</a>
+  <a href="#contact">Заявка</a>
+</div>
+
+<main>
+  <header class="sub-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="../">Главная</a>
+        <span>/</span>
+        <span>Regul / Astra.IDE</span>
+      </nav>
+      <h1 class="sub-hero-title">Программирование ПЛК Regul в среде Astra.IDE</h1>
+      <p class="sub-hero-desc">
+        Российские контроллеры REGUL RX (Реглаб) — одно из ключевых направлений работы ТЕХНО.Core. Разрабатываем программы с нуля по ТЗ, дорабатываем существующие проекты, настраиваем обмен данными и переносим системы с зарубежных ПЛК.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Обсудить проект на Regul</a>
+        <a href="../migration-siemens/" class="btn-outline">Перенос с Siemens на Regul</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="scope" class="section-block section-alt-a">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-tag">// 01 — Компетенции</div>
+          <h2 class="section-title">Что входит в разработку на Astra.IDE</h2>
+        </div>
+        <div class="section-num" aria-hidden="true">01</div>
+      </div>
+
+      <div class="sub-grid">
+        <article class="sub-card reveal">
+          <h3 class="sub-card-title">Конфигурация и алгоритмы МЭК 61131-3</h3>
+          <p>Собираем конфигурацию шасси и модулей ввода-вывода REGUL RX, пишем структурированный код на ST, FBD и LAD с единой системой именования сигналов, защит и блокировок.</p>
+          <ul class="sub-list">
+            <li>Конфигурация ЦП, корзин и модулей ввода-вывода</li>
+            <li>Типовые функциональные блоки для насосов, задвижек, ПИД-контуров</li>
+            <li>Моделирование и проверка аварийных сценариев до ПНР</li>
+          </ul>
+        </article>
+
+        <article class="sub-card reveal">
+          <h3 class="sub-card-title">Обмен данными, визуализация и документация</h3>
+          <p>Интегрируем контроллер в существующую инфраструктуру предприятия и передаём полный комплект проектных материалов для дальнейшего обслуживания вашими специалистами.</p>
+          <ul class="sub-list">
+            <li>Обмен по Modbus RTU/TCP и последовательным линиям RS-485</li>
+            <li>Визуализация, отладка, диагностика и мониторинг каналов</li>
+            <li>Описание алгоритма, таблица сигналов и инструкция эксплуатации</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section-block section-alt-b">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-tag">// 02 — Вопросы</div>
+          <h2 class="section-title">Ответы по платформе Regul</h2>
+        </div>
+        <div class="section-num" aria-hidden="true">02</div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false"><span>Работаете ли вы как субподрядчик для производителей шкафов и интеграторов?</span><span class="faq-toggle">+</span></button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Да. Сотрудничаем по договору как с промышленными предприятиями напрямую, так и с производителями щитов автоматики и интеграторами, которым нужен опытный программист на отдельные проекты.</div></div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false"><span>Можно ли совместить разработку программы Astra.IDE и выпуск схем шкафа?</span><span class="faq-toggle">+</span></button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Да, при необходимости разрабатываем принципиальные электрические схемы, таблицы соединений и кабельные журналы в EPLAN Electric P8 (подробнее в разделе <a href="../eplan-schemes/" style="color:var(--accent);">схем EPLAN</a>).</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section-block section-alt-c">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-tag">// 03 — Заявка</div>
+          <h2 class="section-title">Оценка проекта на Regul / Astra.IDE</h2>
+        </div>
+        <div class="section-num" aria-hidden="true">03</div>
+      </div>
+      <div class="lead-form-card reveal" style="margin-top:0;">
+        <form class="lead-form" data-page="Regul / Astra.IDE" novalidate>
+          <div class="form-grid">
+            <div class="form-field"><label for="leadName">Имя / предприятие</label><input id="leadName" name="name" type="text" placeholder="Имя и компания"></div>
+            <div class="form-field"><label for="leadContact">Телефон или Email</label><input id="leadContact" name="contact" type="text" required placeholder="+7 ... или почта"></div>
+            <div class="form-field"><label for="leadPlatform">Платформа</label><select id="leadPlatform" name="platform"><option value="Regul RX (Astra.IDE)">Regul RX (Astra.IDE)</option><option value="Перенос на Regul с Siemens">Перенос на Regul с Siemens</option><option value="Доработка проекта Astra.IDE">Доработка проекта Astra.IDE</option></select></div>
+            <div class="form-field form-field-full"><label for="leadMessage">Задача</label><textarea id="leadMessage" name="message" required placeholder="Модель контроллера Regul, описание техпроцесса или ссылка на ТЗ"></textarea></div>
+          </div>
+          <label class="form-checkbox"><input type="checkbox" name="consent" checked required><span>Согласен на обработку персональных данных в соответствии с <a href="../privacy/">политикой конфиденциальности</a>.</span></label>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Отправить заявку</button>
+            <a href="tel:+79222094545" class="btn-outline">+7 (922) 209-45-45</a>
+            <a href="https://max.ru/id660405199942_biz" target="_blank" rel="noopener" class="btn-max">Написать в MAX</a>
+          </div>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="directions-strip reveal">
+        <span class="directions-label">Другие услуги:</span>
+        <a href="../migration-siemens/" class="directions-link">Перенос с Siemens</a>
+        <a href="../siemens-tia-portal/" class="directions-link">Siemens TIA Portal</a>
+        <a href="../plc-recovery/" class="directions-link">Восстановление ПЛК</a>
+        <a href="../codesys-owen-ekf/" class="directions-link">Codesys · ОВЕН · EKF</a>
+        <a href="../hmi-scada/" class="directions-link">HMI / SCADA</a>
+        <a href="../eplan-schemes/" class="directions-link">Схемы EPLAN P8</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="nav-logo footer-logo" href="../"><span class="logo-pair"><picture class="logo-light-theme"><source srcset="../img/logo-light.webp" type="image/webp"><img class="logo-img" src="../img/logo-light.png" alt="ТЕХНО.Core"></picture><picture class="logo-dark-theme"><source srcset="../img/logo-dark.webp" type="image/webp"><img class="logo-img" src="../img/logo-dark.png" alt="ТЕХНО.Core"></picture></span></a>
+      <nav class="footer-nav"><a href="../">Главная</a><a href="../migration-siemens/">Перенос с Siemens</a><a href="../siemens-tia-portal/">TIA Portal</a><a href="../plc-recovery/">Восстановление ПЛК</a><a href="../codesys-owen-ekf/">Codesys · ОВЕН</a><a href="../hmi-scada/">HMI / SCADA</a><a href="../eplan-schemes/">EPLAN P8</a><a href="../privacy/">Политика ПДн</a></nav>
+    </div>
+    <div class="footer-inner"><div class="footer-copy">© 2026 ООО «Технологическое ядро» · ТЕХНО.Core</div><div class="footer-copy"><a href="mailto:tretyakov@m8082848.ru">tretyakov@m8082848.ru</a></div></div>
+  </div>
+</footer>
+<div class="cookie-bar" id="cookieBar"><div class="cookie-bar-text">Сайт использует файлы cookie и аналитику. Подробнее в <a href="../privacy/">политике конфиденциальности</a>.</div><button type="button" class="copy-mini-btn" id="cookieAccept">Понятно</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../main.js" defer></script>
+</body>
+</html>

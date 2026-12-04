@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Разработка HMI, SCADA и настройка Modbus RTU/TCP, Profinet, RS-485 — ТЕХНО.Core</title>
+<meta name="description" content="Создание экранов оператора HMI, SCADA-систем, журналов аварий, трендов и прав доступа. Интеграция ПЛК и частотных преобразователей по Modbus RTU/TCP, Profinet, RS-485.">
+<link rel="canonical" href="https://techno-core.pro/hmi-scada/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://techno-core.pro/hmi-scada/">
+<meta property="og:site_name" content="ТЕХНО.Core">
+<meta property="og:title" content="Разработка HMI, SCADA и промышленных сетей — ТЕХНО.Core">
+<meta property="og:description" content="Удобные экраны оператора, тревоги, архивы трендов и стабильный обмен данными Modbus RTU/TCP, Profinet и RS-485.">
+<meta property="og:image" content="https://techno-core.pro/og-image.png">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#0078c8">
+<meta name="color-scheme" content="light dark">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://techno-core.pro/" },
+    { "@type": "ListItem", "position": 2, "name": "HMI, SCADA и обмен данными", "item": "https://techno-core.pro/hmi-scada/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Разработка HMI, SCADA и промышленный обмен данными",
+  "provider": { "@type": "Organization", "name": "ТЕХНО.Core", "url": "https://techno-core.pro" },
+  "areaServed": "RU",
+  "description": "Визуализация технологических процессов, панели оператора ОВЕН СП3xx и Siemens, SCADA, протоколы Modbus RTU/TCP, Profinet и RS-485."
+}
+</script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'%3E%3Cpath d='M14 2H54L66 14V54L54 66H14L2 54V14Z' stroke='%234b5c6b' stroke-width='2.4' fill='%23f5f6f8'/%3E%3Crect x='17' y='17' width='34' height='34' rx='3' stroke='%234b5c6b' stroke-width='1.8' fill='rgba(0,120,200,0.08)'/%3E%3Ccircle cx='34' cy='34' r='6.5' fill='%230078c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script src="//code.jivo.ru/widget/RsInld6qUi" async></script>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Основная навигация">
+  <a class="nav-logo" href="../"><span class="logo-pair"><picture class="logo-light-theme"><source srcset="../img/logo-light.webp" type="image/webp"><img class="logo-img" src="../img/logo-light.png" alt="ТЕХНО.Core"></picture><picture class="logo-dark-theme"><source srcset="../img/logo-dark.webp" type="image/webp"><img class="logo-img" src="../img/logo-dark.png" alt="ТЕХНО.Core"></picture></span></a>
+  <ul class="nav-links"><li><a href="../#services">Услуги</a></li><li><a href="#scope">Функционал</a></li><li><a href="#contact">Заявка</a></li></ul>
+  <div class="nav-actions">
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+    <button type="button" class="nav-burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../">Главная</a><a href="#scope">Функционал</a><a href="#contact">Заявка</a></div>
+
+<main>
+  <header class="sub-hero">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="../">Главная</a><span>/</span><span>HMI, SCADA и обмен данными</span></nav>
+      <h1 class="sub-hero-title">Разработка HMI, SCADA и настройка промышленных сетей</h1>
+      <p class="sub-hero-desc">
+        Проектируем понятные экраны панелей оператора и диспетчерских АРМ: мнемосхемы, журналы аварий, тренды параметров, разграничение прав доступа. Настраиваем устойчивый обмен данными по Modbus RTU/TCP, Profinet и RS-485.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Обсудить проект HMI / SCADA</a>
+        <a href="https://max.ru/id660405199942_biz" target="_blank" rel="noopener" class="btn-max">Написать в MAX</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="scope" class="section-block section-alt-a">
+    <div class="container">
+      <div class="section-header reveal"><div><div class="section-tag">// 01 — Возможности</div><h2 class="section-title">Визуализация и промышленные коммуникации</h2></div><div class="section-num" aria-hidden="true">01</div></div>
+      <div class="sub-grid">
+        <article class="sub-card reveal">
+          <h3 class="sub-card-title">Панели оператора (HMI) и SCADA</h3>
+          <p>Продуманный интерфейс снижает число ошибок персонала и ускоряет диагностику аварий на линии или в котельной.</p>
+          <ul class="sub-list">
+            <li>Мнемосхемы с индикацией состояний насосов, клапанов и датчиков</li>
+            <li>Журнал активных аварий, история срабатываний и квитирование</li>
+            <li>Графики и архивы технологических трендов (температура, давление, расход)</li>
+            <li>Права доступа (оператор / наладчик / администратор) и окна уставок</li>
+          </ul>
+        </article>
+        <article class="sub-card reveal">
+          <h3 class="sub-card-title">Обмен данными и интеграция оборудования</h3>
+          <p>Связываем контроллеры, панели, частотные преобразователи, счётчики и терминалы в единую отказоустойчивую сеть.</p>
+          <ul class="sub-list">
+            <li>Modbus TCP по Ethernet и Modbus RTU по шине RS-485</li>
+            <li>Сети Profinet (включая интеграцию и миграцию систем Siemens)</li>
+            <li>Контроль обрыва связи, таймауты и безопасное поведение при потере канала</li>
+            <li>Перенос проектов со старых панелей (например, замена на ОВЕН СП315-Р)</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section-block section-alt-c">
+    <div class="container">
+      <div class="section-header reveal"><div><div class="section-tag">// 02 — Заявка</div><h2 class="section-title">Оценить разработку HMI или настройку обмена</h2></div><div class="section-num" aria-hidden="true">02</div></div>
+      <div class="lead-form-card reveal" style="margin-top:0;">
+        <form class="lead-form" data-page="HMI / SCADA" novalidate>
+          <div class="form-grid">
+            <div class="form-field"><label for="leadName">Имя / предприятие</label><input id="leadName" name="name" type="text" placeholder="Имя и компания"></div>
+            <div class="form-field"><label for="leadContact">Телефон или Email</label><input id="leadContact" name="contact" type="text" required placeholder="+7 ... или почта"></div>
+            <div class="form-field"><label for="leadPlatform">Задача</label><select id="leadPlatform" name="platform"><option value="Разработка проекта HMI">Панель оператора (HMI)</option><option value="SCADA / диспетчеризация">SCADA / диспетчеризация</option><option value="Обмен Modbus / Profinet / RS-485">Настройка обмена данными</option></select></div>
+            <div class="form-field form-field-full"><label for="leadMessage">Описание</label><textarea id="leadMessage" name="message" required placeholder="Модель панели и контроллера, количество экранов или подключаемых устройств"></textarea></div>
+          </div>
+          <label class="form-checkbox"><input type="checkbox" name="consent" checked required><span>Согласен на обработку персональных данных в соответствии с <a href="../privacy/">политикой конфиденциальности</a>.</span></label>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Отправить заявку</button>
+            <a href="tel:+79222094545" class="btn-outline">+7 (922) 209-45-45</a>
+            <a href="https://max.ru/id660405199942_biz" target="_blank" rel="noopener" class="btn-max">Написать в MAX</a>
+          </div>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="directions-strip reveal"><span class="directions-label">Другие услуги:</span><a href="../migration-siemens/" class="directions-link">Перенос с Siemens</a><a href="../regul-astra-ide/" class="directions-link">Regul · Astra.IDE</a><a href="../siemens-tia-portal/" class="directions-link">Siemens TIA Portal</a><a href="../plc-recovery/" class="directions-link">Восстановление ПЛК</a><a href="../codesys-owen-ekf/" class="directions-link">Codesys · ОВЕН · EKF</a><a href="../eplan-schemes/" class="directions-link">Схемы EPLAN P8</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="container"><div class="footer-top"><a class="nav-logo footer-logo" href="../"><span class="logo-pair"><picture class="logo-light-theme"><source srcset="../img/logo-light.webp" type="image/webp"><img class="logo-img" src="../img/logo-light.png" alt="ТЕХНО.Core"></picture><picture class="logo-dark-theme"><source srcset="../img/logo-dark.webp" type="image/webp"><img class="logo-img" src="../img/logo-dark.png" alt="ТЕХНО.Core"></picture></span></a><nav class="footer-nav"><a href="../">Главная</a><a href="../migration-siemens/">Перенос с Siemens</a><a href="../regul-astra-ide/">Regul</a><a href="../siemens-tia-portal/">TIA Portal</a><a href="../plc-recovery/">Восстановление ПЛК</a><a href="../codesys-owen-ekf/">Codesys · ОВЕН</a><a href="../eplan-schemes/">EPLAN P8</a><a href="../privacy/">Политика ПДн</a></nav></div><div class="footer-inner"><div class="footer-copy">© 2026 ООО «Технологическое ядро» · ТЕХНО.Core</div><div class="footer-copy"><a href="mailto:tretyakov@m8082848.ru">tretyakov@m8082848.ru</a></div></div></div></footer>
+<div class="cookie-bar" id="cookieBar"><div class="cookie-bar-text">Сайт использует файлы cookie и аналитику. Подробнее в <a href="../privacy/">политике конфиденциальности</a>.</div><button type="button" class="copy-mini-btn" id="cookieAccept">Понятно</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Перенос программ с Siemens (STEP 7, TIA Portal) на отечественные ПЛК — ТЕХНО.Core</title>
+<meta name="description" content="Перенос программ с Siemens S7-300, S7-1200, S7-1500 на отечественные контроллеры Regul (Astra.IDE), ОВЕН, Codesys 3.5 и EKF PRO-Logic без длительной остановки производства.">
+<link rel="canonical" href="https://techno-core.pro/migration-siemens/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://techno-core.pro/migration-siemens/">
+<meta property="og:site_name" content="ТЕХНО.Core">
+<meta property="og:title" content="Перенос программ с Siemens на отечественные ПЛК — ТЕХНО.Core">
+<meta property="og:description" content="Миграция проектов STEP 7 и TIA Portal на Regul, ОВЕН, Codesys 3.5 и EKF PRO-Logic. Воспроизведение логики, обмен данными, панели HMI и пусконаладка.">
+<meta property="og:image" content="https://techno-core.pro/og-image.png">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#0078c8">
+<meta name="color-scheme" content="light dark">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://techno-core.pro/" },
+    { "@type": "ListItem", "position": 2, "name": "Перенос проектов с Siemens", "item": "https://techno-core.pro/migration-siemens/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Перенос программ с контроллеров Siemens на отечественные ПЛК",
+  "provider": { "@type": "Organization", "name": "ТЕХНО.Core", "url": "https://techno-core.pro" },
+  "areaServed": "RU",
+  "description": "Замена контроллеров Siemens S7-300, S7-1200, S7-1500 (STEP 7, TIA Portal) на Regul (Astra.IDE), ОВЕН, Codesys 3.5 и EKF PRO-Logic."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Что переносится при смене контроллера Siemens, а что приходится делать заново?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Алгоритм управления воспроизводится на языках МЭК 61131-3 (ST, FBD, LAD). Заново выполняются конфигурация контроллера и модулей ввода-вывода, адресация сигналов, обмен по Modbus RTU/TCP и Profinet, экраны панели оператора, журналы аварий и уставки."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Что нужно подготовить для оценки переноса проекта?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Достаточно пяти позиций: модели контроллера и модулей, версии STEP 7 или TIA Portal, перечня входов и выходов, электрических схем шкафа и описания работы оборудования."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как минимизировать простой оборудования при замене ПЛК?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Новая программа, панель оператора и документация разрабатываются и проверяются на стенде или в эмуляции заранее. На объекте выполняется согласованная замена оборудования по готовой таблице подключений и поэтапная пусконаладка."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'%3E%3Cpath d='M14 2H54L66 14V54L54 66H14L2 54V14Z' stroke='%234b5c6b' stroke-width='2.4' fill='%23f5f6f8'/%3E%3Crect x='17' y='17' width='34' height='34' rx='3' stroke='%234b5c6b' stroke-width='1.8' fill='rgba(0,120,200,0.08)'/%3E%3Ccircle cx='34' cy='34' r='6.5' fill='%230078c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script src="//code.jivo.ru/widget/RsInld6qUi" async></script>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Основная навигация">
+  <a class="nav-logo" href="../" aria-label="ТЕХНО.Core — На главную">
+    <span class="logo-pair">
+      <picture class="logo-light-theme"><source srcset="../img/logo-light.webp" type="image/webp"><img class="logo-img" src="../img/logo-light.png" alt="ТЕХНО.Core"></picture>
+      <picture class="logo-dark-theme"><source srcset="../img/logo-dark.webp" type="image/webp"><img class="logo-img" src="../img/logo-dark.png" alt="ТЕХНО.Core"></picture>
+    </span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../#services">Услуги</a></li>
+    <li><a href="#details">Подход</a></li>
+    <li><a href="#cases">Кейс</a></li>
+    <li><a href="#faq">Вопросы</a></li>
+    <li><a href="#contact">Заявка</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+    <button type="button" class="nav-burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../">Главная</a>
+  <a href="#details">Подход</a>
+  <a href="#cases">Кейс</a>
+  <a href="#faq">Вопросы</a>
+  <a href="#contact">Заявка</a>
+</div>
+
+<main>
+  <header class="sub-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="../">Главная</a>
+        <span>/</span>
+        <span>Перенос проектов с Siemens</span>
+      </nav>
+      <h1 class="sub-hero-title">Перенос программ с Siemens (STEP 7, TIA Portal) на отечественные контроллеры</h1>
+      <p class="sub-hero-desc">
+        Замена ПЛК Siemens S7-300, S7-1200 и S7-1500 на контроллеры Regul (Astra.IDE), ОВЕН (CODESYS 3.5 / Owen Logic), EKF PRO-Logic и другие платформы стандарта МЭК 61131-3. Без длительной остановки производства, с полным комплектом исходников и документации.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Оценить перенос ПЛК</a>
+        <a href="https://max.ru/id660405199942_biz" target="_blank" rel="noopener" class="btn-max">Написать в MAX</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="details" class="section-block section-alt-a">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-tag">// 01 — Методика миграции</div>
+          <h2 class="section-title">Что переносится, а что разрабатывается заново</h2>
+        </div>
+        <div class="section-num" aria-hidden="true">01</div>
+      </div>
+
+      <div class="sub-grid">
+        <article class="sub-card reveal">
+          <h3 class="sub-card-title">Воспроизведение логики без «автоконвертеров»</h3>
+          <p>Автоматического конвертера между Siemens и отечественными ПЛК не существует. Мы изучаем исходный проект в STEP 7 или TIA Portal, проверяем технологические режимы, блокировки и защиты, после чего переносим логику на целевую платформу вручную с проверкой на стенде.</p>
+          <ul class="sub-list">
+            <li>Перенос с TIA Portal V11–V19 и STEP 7 v5.x</li>
+            <li>Сохранение алгоритмов, уставок и аварийных защит</li>
+            <li>Чистый структурированный код на ST, FBD и LAD</li>
+          </ul>
+        </article>
+
+        <article class="sub-card reveal">
+          <h3 class="sub-card-title">Аппаратная часть, сети и панели оператора</h3>
+          <p>При смене линейки контроллера заново собираются конфигурация модулей ввода-вывода, таблицы адресации и промышленный обмен. При необходимости обновляем электрические схемы шкафа в EPLAN Electric P8.</p>
+          <ul class="sub-list">
+            <li>Пересборка сетей Modbus RTU/TCP, RS-485 и Profinet</li>
+            <li>Перенос экранов, трендов и аварийных журналов HMI/SCADA</li>
+            <li>Таблица соответствия I/O и инструкция для службы АСУ ТП</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" class="section-block section-alt-b">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-tag">// 02 — Практика</div>
+          <h2 class="section-title">Пример проекта по замене Siemens S7-1200</h2>
+        </div>
+        <div class="section-num" aria-hidden="true">02</div>
+      </div>
+
+      <div class="case-grid">
+        <article class="case-card reveal">
+          <div class="case-meta">Siemens S7-1200 → ОВЕН ПЛК210 (CODESYS 3.5)</div>
+          <h3 class="case-title">Модернизация автоматики комплекса мойки самообслуживания (7 контроллеров)</h3>
+          <p class="case-body">
+            На объекте работали главный щит (CPU 1214C) и 6 постов (CPU 1212C) с проектами в устаревшем TIA Portal V11 и панелью оператора. Для снятия рисков остановки выполнили поэтапный проект перехода на отечественные контроллеры ОВЕН ПЛК210 с панелью СП315-Р.
+          </p>
+          <ul class="sub-list">
+            <li>Спроектирована архитектура: ПЛК210 на главный щит и посты, Modbus TCP по существующему Cat.5</li>
+            <li>Сохранена существующая полевая обвязка и обмен по RS-485 с терминалами оплаты</li>
+            <li>Предусмотрены выпуск схем EPLAN Electric P8, матрица блокировок и методика испытаний</li>
+          </ul>
+        </article>
+
+        <article class="case-card reveal">
+          <div class="case-meta">Резервирование до замены</div>
+          <h3 class="case-title">Что подготовить до старта оценки</h3>
+          <p class="case-body">Чтобы назвать точные сроки и фиксированную стоимость до начала работ, мы проводим технический аудит. Пришлите любые доступные материалы из списка ниже.</p>
+          <ul class="sub-list">
+            <li>Модель текущего контроллера Siemens и модулей расширения</li>
+            <li>Версия среды (STEP 7 или TIA Portal), архив проекта если есть</li>
+            <li>Перечень входов и выходов (I/O) и схемы шкафа автоматики</li>
+            <li>Описание работы оборудования и пожелания по целевой платформе (Regul, ОВЕН, EKF)</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section-block section-alt-a">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-tag">// 03 — Вопросы</div>
+          <h2 class="section-title">Частые вопросы по переносу</h2>
+        </div>
+        <div class="section-num" aria-hidden="true">03</div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false"><span>Что делать, если исходного проекта TIA Portal или STEP 7 нет?</span><span class="faq-toggle">+</span></button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Если пароль не установлен, мы можем выгрузить проект из рабочего контроллера без остановки оборудования. Если контроллер защищён, восстанавливаем алгоритм по схемам шкафа, панели оператора и фактической работе установки (подробнее в разделе <a href="../plc-recovery/" style="color:var(--accent);">восстановления алгоритмов</a>).</div></div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false"><span>На какие платформы чаще всего переносим проекты с Siemens?</span><span class="faq-toggle">+</span></button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Основной выбор для ответственных промышленных объектов — контроллеры Regul (Astra.IDE). Для щитов среднего и малого масштаба используем ОВЕН ПЛК210 / ПЛК200 на CODESYS 3.5, линейку ПР или контроллеры EKF PRO-Logic.</div></div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false"><span>В каких регионах вы выполняете перенос и пусконаладку?</span><span class="faq-toggle">+</span></button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Офис находится в Екатеринбурге, при этом проекты и удалённую пусконаладку выполняем по всей России (Урал, Сибирь, центральные регионы). Выезд инженера на площадку согласовывается отдельно.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section-block section-alt-c">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-tag">// 04 — Заявка и разделы</div>
+          <h2 class="section-title">Оценить перенос программы Siemens</h2>
+        </div>
+        <div class="section-num" aria-hidden="true">04</div>
+      </div>
+
+      <div class="lead-form-card reveal" style="margin-top:0;">
+        <form class="lead-form" data-page="Перенос с Siemens" novalidate>
+          <div class="form-grid">
+            <div class="form-field"><label for="leadName">Имя / предприятие</label><input id="leadName" name="name" type="text" placeholder="Имя и компания"></div>
+            <div class="form-field"><label for="leadContact">Телефон или Email</label><input id="leadContact" name="contact" type="text" required placeholder="+7 ... или почта"></div>
+            <div class="form-field"><label for="leadPlatform">Целевая платформа</label><select id="leadPlatform" name="platform"><option value="Siemens → Regul (Astra.IDE)">Siemens → Regul (Astra.IDE)</option><option value="Siemens → ОВЕН / Codesys 3.5">Siemens → ОВЕН / Codesys 3.5</option><option value="Siemens → EKF PRO-Logic">Siemens → EKF PRO-Logic</option><option value="Нужен подбор замены">Нужен подбор замены после аудита</option></select></div>
+            <div class="form-field form-field-full"><label for="leadMessage">Задача</label><textarea id="leadMessage" name="message" required placeholder="Модель контроллера Siemens, наличие исходников, количество сигналов или краткое описание объекта"></textarea></div>
+          </div>
+          <label class="form-checkbox"><input type="checkbox" name="consent" checked required><span>Согласен на обработку персональных данных в соответствии с <a href="../privacy/">политикой конфиденциальности</a>.</span></label>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Отправить заявку</button>
+            <a href="tel:+79222094545" class="btn-outline">+7 (922) 209-45-45</a>
+            <a href="https://max.ru/id660405199942_biz" target="_blank" rel="noopener" class="btn-max">Написать в MAX</a>
+          </div>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="directions-strip reveal">
+        <span class="directions-label">Другие услуги:</span>
+        <a href="../regul-astra-ide/" class="directions-link">Regul · Astra.IDE</a>
+        <a href="../siemens-tia-portal/" class="directions-link">Siemens TIA Portal</a>
+        <a href="../plc-recovery/" class="directions-link">Восстановление ПЛК</a>
+        <a href="../codesys-owen-ekf/" class="directions-link">Codesys · ОВЕН · EKF</a>
+        <a href="../hmi-scada/" class="directions-link">HMI / SCADA</a>
+        <a href="../eplan-schemes/" class="directions-link">Схемы EPLAN P8</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="nav-logo footer-logo" href="../"><span class="logo-pair"><picture class="logo-light-theme"><source srcset="../img/logo-light.webp" type="image/webp"><img class="logo-img" src="../img/logo-light.png" alt="ТЕХНО.Core"></picture><picture class="logo-dark-theme"><source srcset="../img/logo-dark.webp" type="image/webp"><img class="logo-img" src="../img/logo-dark.png" alt="ТЕХНО.Core"></picture></span></a>
+      <nav class="footer-nav" aria-label="Разделы"><a href="../">Главная</a><a href="../regul-astra-ide/">Regul</a><a href="../siemens-tia-portal/">TIA Portal</a><a href="../plc-recovery/">Восстановление ПЛК</a><a href="../codesys-owen-ekf/">Codesys · ОВЕН</a><a href="../hmi-scada/">HMI / SCADA</a><a href="../eplan-schemes/">EPLAN P8</a><a href="../privacy/">Политика ПДн</a></nav>
+    </div>
+    <div class="footer-inner"><div class="footer-copy">© 2026 ООО «Технологическое ядро» · ТЕХНО.Core</div><div class="footer-copy"><a href="mailto:tretyakov@m8082848.ru">tretyakov@m8082848.ru</a></div></div>
+  </div>
+</footer>
+<div class="cookie-bar" id="cookieBar"><div class="cookie-bar-text">Сайт использует файлы cookie и аналитику. Подробнее в <a href="../privacy/">политике конфиденциальности</a>.</div><button type="button" class="copy-mini-btn" id="cookieAccept">Понятно</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../main.js" defer></script>
+</body>
+</html>

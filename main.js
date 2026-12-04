@@ -1,12 +1,25 @@
 (function () {
   'use strict';
 
+  window.TC_CONFIG = window.TC_CONFIG || {
+    ymId: null,
+    leadEndpoint: ''
+  };
+
   const root = document.documentElement;
   const themeBtn = document.getElementById('themeToggle');
   const burger = document.getElementById('burger');
   const mobileMenu = document.getElementById('mobileMenu');
   const progressBar = document.getElementById('scrollProgress');
   const toastEl = document.getElementById('toast');
+
+  function trackGoal(name, params) {
+    try {
+      if (window.TC_CONFIG.ymId && typeof window.ym === 'function') {
+        window.ym(window.TC_CONFIG.ymId, 'reachGoal', name, params || {});
+      }
+    } catch (_) {}
+  }
 
   // ── THEME TOGGLE ───────────────────────────────────────────────────────
   function getEffectiveTheme() {
@@ -65,7 +78,10 @@
 
   const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
   const observedSections = navLinks
-    .map((a) => document.querySelector(a.getAttribute('href')))
+    .map((a) => {
+      const href = a.getAttribute('href') || '';
+      return href.startsWith('#') ? document.querySelector(href) : null;
+    })
     .filter(Boolean);
 
   if (observedSections.length > 0 && 'IntersectionObserver' in window) {
@@ -143,6 +159,24 @@
       item.querySelectorAll('.exp-pane').forEach((pane) => {
         pane.classList.toggle('active', pane.getAttribute('data-pane') === targetKey);
       });
+    });
+  });
+
+  // ── FAQ ACCORDION ──────────────────────────────────────────────────────
+  document.querySelectorAll('.faq-q').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      if (!item) return;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach((other) => {
+        other.classList.remove('open');
+        const otherBtn = other.querySelector('.faq-q');
+        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
     });
   });
 
@@ -242,25 +276,148 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
   }
 
+  async function copyText(value) {
+    try {
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = value;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }
+  }
+
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const value = btn.getAttribute('data-copy');
       const label = btn.getAttribute('data-copy-msg') || 'Скопировано в буфер обмена';
+      const goal = btn.getAttribute('data-goal');
       if (!value) return;
-      try {
-        await navigator.clipboard.writeText(value);
-        showToast(label);
-      } catch (_) {
-        const ta = document.createElement('textarea');
-        ta.value = value;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(label);
-      }
+      await copyText(value);
+      showToast(label);
+      if (goal) trackGoal(goal);
     });
   });
+
+  // ── ANALYTICS GOALS ────────────────────────────────────────────────────
+  document.querySelectorAll('a[href^="tel:"]').forEach((a) => {
+    a.addEventListener('click', () => trackGoal('click_phone'));
+  });
+  document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+    a.addEventListener('click', () => trackGoal('click_email'));
+  });
+  document.querySelectorAll('a[href*="max.ru"]').forEach((a) => {
+    a.addEventListener('click', () => trackGoal('click_max'));
+  });
+
+  const prevJivoOpen = window.jivo_onOpen;
+  window.jivo_onOpen = function () {
+    trackGoal('jivo_open');
+    if (typeof prevJivoOpen === 'function') prevJivoOpen();
+  };
+
+  // ── LEAD FORM ──────────────────────────────────────────────────────────
+  document.querySelectorAll('.lead-form').forEach((form) => {
+    const statusBox = form.querySelector('.form-status');
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    function setStatus(html, isError) {
+      if (!statusBox) return;
+      statusBox.innerHTML = html;
+      statusBox.classList.toggle('error', Boolean(isError));
+      statusBox.classList.add('visible');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nameVal = (form.querySelector('[name="name"]')?.value || '').trim();
+      const contactVal = (form.querySelector('[name="contact"]')?.value || '').trim();
+      const platformVal = (form.querySelector('[name="platform"]')?.value || '').trim();
+      const messageVal = (form.querySelector('[name="message"]')?.value || '').trim();
+      const consent = form.querySelector('[name="consent"]');
+
+      if (!contactVal || !messageVal) {
+        setStatus('Укажите телефон или email и кратко опишите задачу.', true);
+        return;
+      }
+      if (consent && !consent.checked) {
+        setStatus('Подтвердите согласие на обработку персональных данных.', true);
+        return;
+      }
+
+      const summary = [
+        `Заявка с сайта techno-core.pro (${form.getAttribute('data-page') || 'Главная'})`,
+        `Имя / компания: ${nameVal || 'не указано'}`,
+        `Контакт: ${contactVal}`,
+        `Платформа ПЛК: ${platformVal || 'не выбрана'}`,
+        `Задача: ${messageVal}`
+      ].join('\n');
+
+      if (window.TC_CONFIG.leadEndpoint) {
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          const resp = await fetch(window.TC_CONFIG.leadEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: nameVal,
+              contact: contactVal,
+              platform: platformVal,
+              message: messageVal,
+              page: window.location.href
+            })
+          });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          trackGoal('form_submit');
+          form.reset();
+          setStatus('Заявка отправлена. Ответим в рабочее время по указанному контакту.', false);
+          return;
+        } catch (_) {
+          // Fallback to mailto + copy below
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      }
+
+      await copyText(summary);
+      trackGoal('form_submit');
+
+      const subject = encodeURIComponent(`Заявка на проект ПЛК — ${platformVal || 'ТЕХНО.Core'}`);
+      const body = encodeURIComponent(summary);
+      const mailHref = `mailto:tretyakov@m8082848.ru?subject=${subject}&body=${body}`;
+
+      setStatus(
+        `Текст заявки скопирован в буфер обмена. ` +
+          `<a href="${mailHref}" style="color:var(--accent);text-decoration:underline;">Открыть в почте</a> ` +
+          `или <a href="https://max.ru/id660405199942_biz" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">отправить в MAX</a>.`,
+        false
+      );
+
+      const anchor = document.createElement('a');
+      anchor.href = mailHref;
+      anchor.style.display = 'none';
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+    });
+  });
+
+  // ── COOKIE NOTICE ──────────────────────────────────────────────────────
+  const cookieBar = document.getElementById('cookieBar');
+  const cookieBtn = document.getElementById('cookieAccept');
+  if (cookieBar && !localStorage.getItem('tc_cookies_ok')) {
+    cookieBar.classList.add('visible');
+    if (cookieBtn) {
+      cookieBtn.addEventListener('click', () => {
+        localStorage.setItem('tc_cookies_ok', '1');
+        cookieBar.classList.remove('visible');
+      });
+    }
+  }
 })();

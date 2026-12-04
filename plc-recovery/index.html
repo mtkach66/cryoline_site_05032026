@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Восстановление программы ПЛК без исходного проекта — ТЕХНО.Core</title>
+<meta name="description" content="Восстановление алгоритма управления ПЛК при отсутствии исходников: по действующему оборудованию, схемам шкафа, проекту панели оператора и таблице сигналов.">
+<link rel="canonical" href="https://techno-core.pro/plc-recovery/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://techno-core.pro/plc-recovery/">
+<meta property="og:site_name" content="ТЕХНО.Core">
+<meta property="og:title" content="Восстановление программы ПЛК без исходников — ТЕХНО.Core">
+<meta property="og:description" content="Легальное воссоздание логики ПЛК на современной платформе (Regul, ОВЕН, Codesys, Siemens), если исходный проект утерян.">
+<meta property="og:image" content="https://techno-core.pro/og-image.png">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#0078c8">
+<meta name="color-scheme" content="light dark">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://techno-core.pro/" },
+    { "@type": "ListItem", "position": 2, "name": "Восстановление ПЛК", "item": "https://techno-core.pro/plc-recovery/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Восстановление алгоритма ПЛК без исходного проекта",
+  "provider": { "@type": "Organization", "name": "ТЕХНО.Core", "url": "https://techno-core.pro" },
+  "areaServed": "RU",
+  "description": "Реинжиниринг логики управления технологическим оборудованием по электрическим схемам, сигналам входов-выходов, проекту HMI и поведению установки."
+}
+</script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'%3E%3Cpath d='M14 2H54L66 14V54L54 66H14L2 54V14Z' stroke='%234b5c6b' stroke-width='2.4' fill='%23f5f6f8'/%3E%3Crect x='17' y='17' width='34' height='34' rx='3' stroke='%234b5c6b' stroke-width='1.8' fill='rgba(0,120,200,0.08)'/%3E%3Ccircle cx='34' cy='34' r='6.5' fill='%230078c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script src="//code.jivo.ru/widget/RsInld6qUi" async></script>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Основная навигация">
+  <a class="nav-logo" href="../"><span class="logo-pair"><picture class="logo-light-theme"><source srcset="../img/logo-light.webp" type="image/webp"><img class="logo-img" src="../img/logo-light.png" alt="ТЕХНО.Core"></picture><picture class="logo-dark-theme"><source srcset="../img/logo-dark.webp" type="image/webp"><img class="logo-img" src="../img/logo-dark.png" alt="ТЕХНО.Core"></picture></span></a>
+  <ul class="nav-links"><li><a href="../#services">Услуги</a></li><li><a href="#process">Как восстанавливаем</a></li><li><a href="#faq">Вопросы</a></li><li><a href="#contact">Заявка</a></li></ul>
+  <div class="nav-actions">
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+    <button type="button" class="nav-burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../">Главная</a><a href="#process">Как восстанавливаем</a><a href="#faq">Вопросы</a><a href="#contact">Заявка</a></div>
+
+<main>
+  <header class="sub-hero">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="../">Главная</a><span>/</span><span>Восстановление программы ПЛК</span></nav>
+      <h1 class="sub-hero-title">Восстановление алгоритма ПЛК, когда исходного проекта нет</h1>
+      <p class="sub-hero-desc">
+        Оборудование работает на предприятии годами, но исходный проект утерян, подрядчик недоступен или программа защищена паролем. Восстанавливаем логику управления заново по действующей установке, схемам шкафа, панели оператора и таблице сигналов — полностью легально, с открытым кодом и документацией.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Заказать аудит оборудования</a>
+        <a href="https://max.ru/id660405199942_biz" target="_blank" rel="noopener" class="btn-max">Написать в MAX</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="process" class="section-block section-alt-a">
+    <div class="container">
+      <div class="section-header reveal"><div><div class="section-tag">// 01 — Источники данных</div><h2 class="section-title">На чём строится восстановление алгоритма</h2></div><div class="section-num" aria-hidden="true">01</div></div>
+      <div class="sub-grid">
+        <article class="sub-card reveal">
+          <h3 class="sub-card-title">Обследование шкафа, сигналов и панели</h3>
+          <p>Даже без файла проекта внутри шкафа и вокруг контроллера сохраняется вся объективная информация о технологическом процессе.</p>
+          <ul class="sub-list">
+            <li>Электрические схемы и фактическая маркировка клемм (таблица I/O)</li>
+            <li>Экраны, теги и уставки панели оператора (HMI)</li>
+            <li>Протоколы обмена по RS-485, Modbus и состояния исполнительных механизмов</li>
+            <li>Наблюдение за работой оборудования в штатных и аварийных режимах</li>
+          </ul>
+        </article>
+        <article class="sub-card reveal">
+          <h3 class="sub-card-title">Что вы получаете на выходе</h3>
+          <p>Воссозданная программа работает либо на том же типе контроллера, либо сразу переносится на современную отечественную платформу (Regul, ОВЕН, Codesys).</p>
+          <ul class="sub-list">
+            <li>Утверждённое ТЗ на алгоритм и матрицу блокировок до начала кодирования</li>
+            <li>Чистый исходный код с комментариями и без привязки к исполнителю</li>
+            <li>Стендовая проверка и поэтапная пусконаладка на объекте</li>
+            <li>Описания алгоритма, таблица входов-выходов и инструкция эксплуатации</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section-block section-alt-b">
+    <div class="container">
+      <div class="section-header reveal"><div><div class="section-tag">// 02 — Вопросы</div><h2 class="section-title">Важные уточнения</h2></div><div class="section-num" aria-hidden="true">02</div></div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false"><span>Вы снимаете пароли с закрытых контроллеров?</span><span class="faq-toggle">+</span></button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Нет. Мы не подбираем, не взламываем и не обходим парольную защиту. Если пароль утерян, мы фиксируем это при аудите и воссоздаём логику управления заново по схемам и поведению оборудования на основании прав заказчика на эксплуатацию.</div></div></div>
+        </div>
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false"><span>Нужно ли сразу менять контроллер при отсутствии исходников?</span><span class="faq-toggle">+</span></button>
+          <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Не обязательно, но часто это целесообразно. Если контроллер снят с производства (например, старый Siemens S7-300 или S7-1200 V2.x), разумно воссоздать алгоритм сразу на новом отечественном ПЛК (Regul, ОВЕН), чтобы иметь доступные запчасти и резерв.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section-block section-alt-c">
+    <div class="container">
+      <div class="section-header reveal"><div><div class="section-tag">// 03 — Заявка</div><h2 class="section-title">Описать оборудование для оценки</h2></div><div class="section-num" aria-hidden="true">03</div></div>
+      <div class="lead-form-card reveal" style="margin-top:0;">
+        <form class="lead-form" data-page="Восстановление ПЛК" novalidate>
+          <div class="form-grid">
+            <div class="form-field"><label for="leadName">Имя / предприятие</label><input id="leadName" name="name" type="text" placeholder="Имя и компания"></div>
+            <div class="form-field"><label for="leadContact">Телефон или Email</label><input id="leadContact" name="contact" type="text" required placeholder="+7 ... или почта"></div>
+            <div class="form-field"><label for="leadPlatform">Текущий контроллер</label><select id="leadPlatform" name="platform"><option value="Восстановление · Siemens">Siemens (S7-300 / S7-1200 / S7-1500)</option><option value="Восстановление · ОВЕН / Codesys">ОВЕН / Codesys</option><option value="Восстановление · Другой ПЛК">Другая модель ПЛК</option></select></div>
+            <div class="form-field form-field-full"><label for="leadMessage">Какие исходные данные есть</label><textarea id="leadMessage" name="message" required placeholder="Тип установки, какие схемы или таблицы сигналов сохранились, нужна ли замена ПЛК"></textarea></div>
+          </div>
+          <label class="form-checkbox"><input type="checkbox" name="consent" checked required><span>Согласен на обработку персональных данных в соответствии с <a href="../privacy/">политикой конфиденциальности</a>.</span></label>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Отправить заявку</button>
+            <a href="tel:+79222094545" class="btn-outline">+7 (922) 209-45-45</a>
+            <a href="https://max.ru/id660405199942_biz" target="_blank" rel="noopener" class="btn-max">Написать в MAX</a>
+          </div>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="directions-strip reveal"><span class="directions-label">Другие услуги:</span><a href="../migration-siemens/" class="directions-link">Перенос с Siemens</a><a href="../regul-astra-ide/" class="directions-link">Regul · Astra.IDE</a><a href="../siemens-tia-portal/" class="directions-link">Siemens TIA Portal</a><a href="../codesys-owen-ekf/" class="directions-link">Codesys · ОВЕН · EKF</a><a href="../hmi-scada/" class="directions-link">HMI / SCADA</a><a href="../eplan-schemes/" class="directions-link">Схемы EPLAN P8</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="container"><div class="footer-top"><a class="nav-logo footer-logo" href="../"><span class="logo-pair"><picture class="logo-light-theme"><source srcset="../img/logo-light.webp" type="image/webp"><img class="logo-img" src="../img/logo-light.png" alt="ТЕХНО.Core"></picture><picture class="logo-dark-theme"><source srcset="../img/logo-dark.webp" type="image/webp"><img class="logo-img" src="../img/logo-dark.png" alt="ТЕХНО.Core"></picture></span></a><nav class="footer-nav"><a href="../">Главная</a><a href="../migration-siemens/">Перенос с Siemens</a><a href="../regul-astra-ide/">Regul</a><a href="../siemens-tia-portal/">TIA Portal</a><a href="../codesys-owen-ekf/">Codesys · ОВЕН</a><a href="../hmi-scada/">HMI / SCADA</a><a href="../eplan-schemes/">EPLAN P8</a><a href="../privacy/">Политика ПДн</a></nav></div><div class="footer-inner"><div class="footer-copy">© 2026 ООО «Технологическое ядро» · ТЕХНО.Core</div><div class="footer-copy"><a href="mailto:tretyakov@m8082848.ru">tretyakov@m8082848.ru</a></div></div></div></footer>
+<div class="cookie-bar" id="cookieBar"><div class="cookie-bar-text">Сайт использует файлы cookie и аналитику. Подробнее в <a href="../privacy/">политике конфиденциальности</a>.</div><button type="button" class="copy-mini-btn" id="cookieAccept">Понятно</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../main.js" defer></script>
+</body>
+</html>

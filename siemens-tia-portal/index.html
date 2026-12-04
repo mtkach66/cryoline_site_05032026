@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Программирование и миграция Siemens TIA Portal и STEP 7 — ТЕХНО.Core</title>
+<meta name="description" content="Программирование контроллеров Siemens S7-1200, S7-1500, S7-300 в TIA Portal и STEP 7. Удалённая выгрузка проектов, перекомпиляция старых версий V11–V15.1+, панели HMI и Profinet.">
+<link rel="canonical" href="https://techno-core.pro/siemens-tia-portal/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://techno-core.pro/siemens-tia-portal/">
+<meta property="og:site_name" content="ТЕХНО.Core">
+<meta property="og:title" content="Программирование и доработка Siemens TIA Portal / STEP 7 — ТЕХНО.Core">
+<meta property="og:description" content="Разработка, отладка, выгрузка резервных копий и обновление версий проектов Siemens S7-1200/S7-1500/S7-300.">
+<meta property="og:image" content="https://techno-core.pro/og-image.png">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#0078c8">
+<meta name="color-scheme" content="light dark">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://techno-core.pro/" },
+    { "@type": "ListItem", "position": 2, "name": "Siemens TIA Portal и STEP 7", "item": "https://techno-core.pro/siemens-tia-portal/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Программирование и сопровождение ПЛК Siemens (TIA Portal, STEP 7)",
+  "provider": { "@type": "Organization", "name": "ТЕХНО.Core", "url": "https://techno-core.pro" },
+  "areaServed": "RU",
+  "description": "Разработка и доработка программ LAD, FBD, SCL для Siemens S7-300/1200/1500, настройка панелей HMI, сетей Profinet, удалённая выгрузка и перекомпиляция между версиями TIA Portal."
+}
+</script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'%3E%3Cpath d='M14 2H54L66 14V54L54 66H14L2 54V14Z' stroke='%234b5c6b' stroke-width='2.4' fill='%23f5f6f8'/%3E%3Crect x='17' y='17' width='34' height='34' rx='3' stroke='%234b5c6b' stroke-width='1.8' fill='rgba(0,120,200,0.08)'/%3E%3Ccircle cx='34' cy='34' r='6.5' fill='%230078c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script src="//code.jivo.ru/widget/RsInld6qUi" async></script>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Основная навигация">
+  <a class="nav-logo" href="../"><span class="logo-pair"><picture class="logo-light-theme"><source srcset="../img/logo-light.webp" type="image/webp"><img class="logo-img" src="../img/logo-light.png" alt="ТЕХНО.Core"></picture><picture class="logo-dark-theme"><source srcset="../img/logo-dark.webp" type="image/webp"><img class="logo-img" src="../img/logo-dark.png" alt="ТЕХНО.Core"></picture></span></a>
+  <ul class="nav-links">
+    <li><a href="../#services">Услуги</a></li>
+    <li><a href="#scope">Задачи</a></li>
+    <li><a href="#cases">Кейс</a></li>
+    <li><a href="#contact">Заявка</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+    <button type="button" class="nav-burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a href="../">Главная</a><a href="#scope">Задачи</a><a href="#cases">Кейс</a><a href="#contact">Заявка</a></div>
+
+<main>
+  <header class="sub-hero">
+    <div class="container">
+      <nav class="breadcrumbs"><a href="../">Главная</a><span>/</span><span>Siemens TIA Portal и STEP 7</span></nav>
+      <h1 class="sub-hero-title">Программирование, выгрузка и обновление проектов Siemens TIA Portal и STEP 7</h1>
+      <p class="sub-hero-desc">
+        Разрабатываем и дорабатываем программы для контроллеров S7-1200, S7-1500 и S7-300 на языках LAD, FBD и SCL. Помогаем выгрузить проекты из работающих контроллеров для резерва, обновить старые версии TIA Portal и настроить панели HMI и сети Profinet.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Обсудить задачу Siemens</a>
+        <a href="../migration-siemens/" class="btn-outline">Перенос на отечественные ПЛК</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="scope" class="section-block section-alt-a">
+    <div class="container">
+      <div class="section-header reveal">
+        <div><div class="section-tag">// 01 — Направления работ</div><h2 class="section-title">Услуги по платформе Siemens</h2></div>
+        <div class="section-num" aria-hidden="true">01</div>
+      </div>
+      <div class="sub-grid">
+        <article class="sub-card reveal">
+          <h3 class="sub-card-title">Доработка кода, отладка и диагностика</h3>
+          <p>Разбираемся в существующих проектах любой сложности, устраняем ошибки логики и связи, добавляем новые узлы оборудования, блокировки и экраны оператора.</p>
+          <ul class="sub-list">
+            <li>Языки программирования LAD, FBD и SCL</li>
+            <li>Панели оператора Siemens HMI и сети Profinet</li>
+            <li>Диагностика сбоев через VPN совместно с сотрудником на объекте</li>
+          </ul>
+        </article>
+        <article class="sub-card reveal">
+          <h3 class="sub-card-title">Выгрузка и миграция между версиями TIA Portal</h3>
+          <p>Актуализируем проекты, созданные в устаревших версиях (например, V11–V13), чтобы их можно было загрузить в современные ревизии контроллеров с прошивкой V4.x для холодного резерва.</p>
+          <ul class="sub-list">
+            <li>Безопасное чтение без остановки ПЛК в режиме RUN (при отсутствии парольной защиты)</li>
+            <li>Пошаговое обновление проекта с заменой устаревших артикулов</li>
+            <li>Протокол сверки OB/FB/FC/DB, уставок и модулей связи</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" class="section-block section-alt-b">
+    <div class="container">
+      <div class="section-header reveal">
+        <div><div class="section-tag">// 02 — Реальный кейс</div><h2 class="section-title">Удалённая выгрузка и перекомпиляция 7 ПЛК S7-1200</h2></div>
+        <div class="section-num" aria-hidden="true">02</div>
+      </div>
+      <div class="case-grid">
+        <article class="case-card reveal">
+          <div class="case-meta">TIA Portal V11 → V15.1 · Удалённая работа по VPN</div>
+          <h3 class="case-title">Создание холодного резерва для 7 контроллеров S7-1200</h3>
+          <p class="case-body">На объекте работали 1 главный щит (CPU 1214C DC/DC/RLY) и 6 постов (CPU 1212C AC/DC/RLY) на проектах TIA Portal V11, которые невозможно напрямую загрузить в новые CPU с прошивкой V4.x.</p>
+          <ul class="sub-list">
+            <li>Организован защищённый удалённый доступ к ноутбуку заказчика на площадке</li>
+            <li>Программы выгружены без перевода действующих щитов в STOP</li>
+            <li>Выполнены пошаговый апгрейд до V15.1, проверка CB1241, ретентивных данных и загрузка в резервные CPU</li>
+          </ul>
+        </article>
+        <article class="case-card reveal">
+          <div class="case-meta">Ограничения и подход</div>
+          <h3 class="case-title">Принципы работы с действующими ПЛК</h3>
+          <p class="case-body">Мы соблюдаем прозрачный технический регламент до начала работ, чтобы исключить непредвиденные простои.</p>
+          <ul class="sub-list">
+            <li>Не обходим и не подбираем пароли защиты доступа или know-how</li>
+            <li>Операции, требующие перевода в STOP, выполняются только по согласованию окна</li>
+            <li>Если программа защищена — предлагаем легальное воссоздание алгоритма с нуля</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section-block section-alt-c">
+    <div class="container">
+      <div class="section-header reveal"><div><div class="section-tag">// 03 — Заявка</div><h2 class="section-title">Обсудить задачу по Siemens</h2></div><div class="section-num" aria-hidden="true">03</div></div>
+      <div class="lead-form-card reveal" style="margin-top:0;">
+        <form class="lead-form" data-page="Siemens TIA Portal" novalidate>
+          <div class="form-grid">
+            <div class="form-field"><label for="leadName">Имя / предприятие</label><input id="leadName" name="name" type="text" placeholder="Имя и компания"></div>
+            <div class="form-field"><label for="leadContact">Телефон или Email</label><input id="leadContact" name="contact" type="text" required placeholder="+7 ... или почта"></div>
+            <div class="form-field"><label for="leadPlatform">Задача</label><select id="leadPlatform" name="platform"><option value="Доработка / отладка TIA Portal">Доработка / отладка TIA Portal</option><option value="Выгрузка и резервирование S7-1200/1500">Выгрузка и резервирование S7</option><option value="Миграция старой версии TIA Portal">Миграция старой версии TIA Portal</option><option value="STEP 7 / S7-300">STEP 7 / S7-300</option></select></div>
+            <div class="form-field form-field-full"><label for="leadMessage">Описание задачи</label><textarea id="leadMessage" name="message" required placeholder="Артикул CPU, версия TIA Portal или STEP 7, описание требуемых изменений"></textarea></div>
+          </div>
+          <label class="form-checkbox"><input type="checkbox" name="consent" checked required><span>Согласен на обработку персональных данных в соответствии с <a href="../privacy/">политикой конфиденциальности</a>.</span></label>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Отправить заявку</button>
+            <a href="tel:+79222094545" class="btn-outline">+7 (922) 209-45-45</a>
+            <a href="https://max.ru/id660405199942_biz" target="_blank" rel="noopener" class="btn-max">Написать в MAX</a>
+          </div>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="directions-strip reveal"><span class="directions-label">Другие услуги:</span><a href="../migration-siemens/" class="directions-link">Перенос с Siemens</a><a href="../regul-astra-ide/" class="directions-link">Regul · Astra.IDE</a><a href="../plc-recovery/" class="directions-link">Восстановление ПЛК</a><a href="../codesys-owen-ekf/" class="directions-link">Codesys · ОВЕН · EKF</a><a href="../hmi-scada/" class="directions-link">HMI / SCADA</a><a href="../eplan-schemes/" class="directions-link">Схемы EPLAN P8</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="container"><div class="footer-top"><a class="nav-logo footer-logo" href="../"><span class="logo-pair"><picture class="logo-light-theme"><source srcset="../img/logo-light.webp" type="image/webp"><img class="logo-img" src="../img/logo-light.png" alt="ТЕХНО.Core"></picture><picture class="logo-dark-theme"><source srcset="../img/logo-dark.webp" type="image/webp"><img class="logo-img" src="../img/logo-dark.png" alt="ТЕХНО.Core"></picture></span></a><nav class="footer-nav"><a href="../">Главная</a><a href="../migration-siemens/">Перенос с Siemens</a><a href="../regul-astra-ide/">Regul</a><a href="../plc-recovery/">Восстановление ПЛК</a><a href="../codesys-owen-ekf/">Codesys · ОВЕН</a><a href="../hmi-scada/">HMI / SCADA</a><a href="../eplan-schemes/">EPLAN P8</a><a href="../privacy/">Политика ПДн</a></nav></div><div class="footer-inner"><div class="footer-copy">© 2026 ООО «Технологическое ядро» · ТЕХНО.Core</div><div class="footer-copy"><a href="mailto:tretyakov@m8082848.ru">tretyakov@m8082848.ru</a></div></div></div></footer>
+<div class="cookie-bar" id="cookieBar"><div class="cookie-bar-text">Сайт использует файлы cookie и аналитику. Подробнее в <a href="../privacy/">политике конфиденциальности</a>.</div><button type="button" class="copy-mini-btn" id="cookieAccept">Понятно</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../main.js" defer></script>
+</body>
+</html>

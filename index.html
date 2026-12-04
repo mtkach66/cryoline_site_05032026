@@ -56,6 +56,9 @@
   "areaServed": "RU",
   "telephone": "+7-922-209-45-45",
   "email": "tretyakov@m8082848.ru",
+  "sameAs": [
+    "https://max.ru/id660405199942_biz"
+  ],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "ул. Уральских Рабочих, д. 49",
@@ -107,6 +110,56 @@
   "@type": "WebSite",
   "name": "ТЕХНО.Core",
   "url": "https://techno-core.pro"
+}
+</script>
+
+<!-- ═══════════ STRUCTURED DATA — FAQPage ═══════════ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Что подготовить для оценки стоимости и сроков программирования или переноса ПЛК?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Достаточно модели контроллера и модулей, описания алгоритма или ТЗ, перечня входов и выходов, а также существующего проекта, схем шкафа или фото щита. После первичного аудита мы фиксируем точную стоимость и сроки до начала работ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли перенести программу с Siemens на Regul, ОВЕН или Codesys автоматически?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Автоматического конвертера между платформами не существует. Логика на языках МЭК 61131-3 воспроизводится вручную с учётом новой аппаратной конфигурации, адресации, обмена по Modbus или Profinet, экранов HMI, аварий и уставок."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Восстанавливаете ли вы алгоритм, если исходный проект ПЛК утерян?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. Если исходники не сохранились или программа защищена паролем, мы восстанавливаем алгоритм по работе действующего оборудования, электрическим схемам шкафа, проекту панели оператора и списку сигналов, без обхода и взлома парольной защиты."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как проходит тестирование и пусконаладка при удалённой работе?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Программу предварительно проверяем на стенде или в симуляторе по сценариям нормальной работы и аварий. Пусконаладку проводим удалённо через VPN по всей России вместе с инженером на объекте либо с выездом на площадку по согласованию."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Какие документы и файлы передаются заказчику после завершения работ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Заказчик получает открытый исходный код с комментариями и понятными именами переменных, описание алгоритма, таблицу сигналов входов и выходов, схемы EPLAN Electric P8 (если входят в объём) и инструкцию для эксплуатации без привязки к исполнителю."
+      }
+    }
+  ]
 }
 </script>
 
@@ -261,6 +314,9 @@
           <a href="mailto:tretyakov@m8082848.ru" class="hero-contact-item">
             <span class="hero-contact-dot" aria-hidden="true"></span>tretyakov@m8082848.ru
           </a>
+          <a href="https://max.ru/id660405199942_biz" target="_blank" rel="noopener" class="hero-contact-item">
+            <span class="hero-contact-dot" aria-hidden="true"></span>MAX · написать в мессенджер
+          </a>
         </div>
         <a href="#services" class="hero-scroll-btn">
           <span>К направлениям</span>
@@ -299,6 +355,7 @@
             <span class="tag">Codesys 3.5</span>
             <span class="tag">ST / FBD / LAD</span>
           </div>
+          <a href="regul-astra-ide/" class="service-more">Подробнее о программировании Regul →</a>
         </article>
 
         <article class="service-card reveal">
@@ -320,6 +377,7 @@
             <span class="tag">ОВЕН ПЛК</span>
             <span class="tag">EKF PRO-Logic</span>
           </div>
+          <a href="migration-siemens/" class="service-more">Подробнее о переносе с Siemens →</a>
         </article>
 
         <article class="service-card reveal">
@@ -339,6 +397,7 @@
             <span class="tag">Аудит I/O</span>
             <span class="tag">Реинжиниринг</span>
           </div>
+          <a href="plc-recovery/" class="service-more">Подробнее о восстановлении ПЛК →</a>
         </article>
 
         <article class="service-card reveal">
@@ -356,6 +415,7 @@
             <span class="tag">Рефакторинг</span>
             <span class="tag">ПИД-регуляторы</span>
           </div>
+          <a href="siemens-tia-portal/" class="service-more">Подробнее о Siemens TIA Portal и STEP 7 →</a>
         </article>
 
         <article class="service-card reveal">
@@ -376,6 +436,7 @@
             <span class="tag">Profinet</span>
             <span class="tag">RS-485</span>
           </div>
+          <a href="hmi-scada/" class="service-more">Подробнее о HMI, SCADA и сетях →</a>
         </article>
 
         <article class="service-card reveal">
@@ -393,7 +454,19 @@
             <span class="tag">Компас.Электрик</span>
             <span class="tag">АВР / ИБП</span>
           </div>
+          <a href="eplan-schemes/" class="service-more">Подробнее о схемах EPLAN →</a>
         </article>
+      </div>
+
+      <div class="directions-strip reveal">
+        <span class="directions-label">Отдельные разделы:</span>
+        <a href="regul-astra-ide/" class="directions-link">Regul · Astra.IDE</a>
+        <a href="migration-siemens/" class="directions-link">Перенос с Siemens</a>
+        <a href="siemens-tia-portal/" class="directions-link">Siemens TIA Portal / STEP 7</a>
+        <a href="plc-recovery/" class="directions-link">Восстановление без исходников</a>
+        <a href="codesys-owen-ekf/" class="directions-link">Codesys 3.5 · ОВЕН · EKF</a>
+        <a href="hmi-scada/" class="directions-link">HMI / SCADA и сети</a>
+        <a href="eplan-schemes/" class="directions-link">Схемы EPLAN Electric P8</a>
       </div>
     </div>
   </section>
@@ -669,6 +742,133 @@
             </div>
           </div>
         </div>
+
+        <!-- 005 -->
+        <div class="project-item reveal" id="item-p005">
+          <button type="button" class="project-row" aria-expanded="false" aria-controls="p005">
+            <span class="project-num">005</span>
+            <div>
+              <div class="project-name">Миграция и проект импортозамещения 7 ПЛК Siemens S7-1200 на ОВЕН ПЛК210</div>
+              <div class="project-meta">Siemens TIA Portal V11 → V15.1 · CODESYS 3.5 · ОВЕН ПЛК210 + СП315-Р · Modbus TCP + RS-485</div>
+            </div>
+            <span class="project-badge badge-done">Кейс ПЛК</span>
+            <span class="project-toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="project-expand" id="p005">
+            <div class="expand-inner-wrap">
+              <div class="expand-inner">
+                <div class="case-detail-card">
+                  <div class="case-detail-grid">
+                    <div class="case-detail-box">
+                      <div class="case-detail-label">Задача</div>
+                      <p class="case-detail-text">На комплексе из 7 контроллеров Siemens S7-1200 (главный щит CPU 1214C и 6 постов CPU 1212C) потребовалось получить резервные проекты из работающих контроллеров, обновить устаревший TIA Portal V11 и подготовить архитектуру полного перевода на ОВЕН ПЛК210.</p>
+                    </div>
+                    <div class="case-detail-box">
+                      <div class="case-detail-label">Платформа и протоколы</div>
+                      <p class="case-detail-text">Siemens TIA Portal V11 / V15.1 (PROFINET, CB1241), далее ОВЕН ПЛК210 (CODESYS 3.5), панель ОВЕН СП315-Р, Modbus TCP между главным щитом и постами, RS-485 к терминалам оплаты, схемы EPLAN Electric P8.</p>
+                    </div>
+                    <div class="case-detail-box">
+                      <div class="case-detail-label">Что выполнено</div>
+                      <p class="case-detail-text">Удалённая выгрузка проектов по VPN без остановки оборудования в режиме RUN, пошаговая перекомпиляция V11 → V15.1, сверка OB/FB/FC/DB и уставок, подготовка ТЗ, архитектуры I/O и замены панели для перехода на CODESYS 3.5.</p>
+                    </div>
+                    <div class="case-detail-box">
+                      <div class="case-detail-label">Результат</div>
+                      <p class="case-detail-text">Готовые проекты для холодного резерва на актуальной версии TIA Portal, протоколы сверки оборудования и блоков, а также проработанный план перехода на отечественные контроллеры ОВЕН без потери функционала.</p>
+                    </div>
+                  </div>
+                  <div class="case-detail-foot">
+                    <a href="migration-siemens/" class="service-more">Подробнее о переносе с Siemens →</a>
+                    <a href="siemens-tia-portal/" class="service-more">Услуги по Siemens TIA Portal →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 006 -->
+        <div class="project-item reveal" id="item-p006">
+          <button type="button" class="project-row" aria-expanded="false" aria-controls="p006">
+            <span class="project-num">006</span>
+            <div>
+              <div class="project-name">Функциональный блок АВР 2 ввода + секция с безударным переходом «Ручной ↔ Авто»</div>
+              <div class="project-meta">ОВЕН ПР100 · Owen Logic (ST) · Заморозка команд при смене режима · 20 тестовых сценариев</div>
+            </div>
+            <span class="project-badge badge-done">Кейс ПЛК</span>
+            <span class="project-toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="project-expand" id="p006">
+            <div class="expand-inner-wrap">
+              <div class="expand-inner">
+                <div class="case-detail-card">
+                  <div class="case-detail-grid">
+                    <div class="case-detail-box">
+                      <div class="case-detail-label">Задача</div>
+                      <p class="case-detail-text">Исключить кратковременное пропадание питания при переключении ключа «Ручной ↔ Авто», перенести квитирование аварий на отдельную кнопку и защитить алгоритм от дребезга обратных связей контакторов KM1–KM3.</p>
+                    </div>
+                    <div class="case-detail-box">
+                      <div class="case-detail-label">Платформа</div>
+                      <p class="case-detail-text">ОВЕН ПР100, среда Owen Logic, функциональный блок на Structured Text (`fb_AVR_2Sec_V14`) с сохранением таблицы сигналов `di1..di13` и `do1..do5`.</p>
+                    </div>
+                    <div class="case-detail-box">
+                      <div class="case-detail-label">Что выполнено</div>
+                      <p class="case-detail-text">Реализовано замораживание выходных команд на фронте смены режима до подтверждения положения контактора, добавлена фильтрация обратной связи `KM3`, мгновенная отсечка по защите `QF1`/`QF2` и разбор внешней обвязки щита.</p>
+                    </div>
+                    <div class="case-detail-box">
+                      <div class="case-detail-label">Результат</div>
+                      <p class="case-detail-text">Переключения режима проходят без сброса нагрузки, алгоритм проверен по 20 стендовым и объект-тестам, сформированы рекомендации по правке проекта `.owle` и электрической схемы.</p>
+                    </div>
+                  </div>
+                  <div class="case-detail-foot">
+                    <a href="codesys-owen-ekf/" class="service-more">Программирование ОВЕН и Owen Logic →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 007 -->
+        <div class="project-item reveal" id="item-p007">
+          <button type="button" class="project-row" aria-expanded="false" aria-controls="p007">
+            <span class="project-num">007</span>
+            <div>
+              <div class="project-name">Библиотека ФБ для станции водоочистки ИНС-1 и АВР 3 ввода в EKF PRO-Logic</div>
+              <div class="project-meta">ОВЕН ПР102 + ПРМ-24 (ST) · EKF PRO-Logic (FBD/LD) · Инструкции по обвязке и стендовые сценарии</div>
+            </div>
+            <span class="project-badge badge-done">Кейс ПЛК</span>
+            <span class="project-toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="project-expand" id="p007">
+            <div class="expand-inner-wrap">
+              <div class="expand-inner">
+                <div class="case-detail-card">
+                  <div class="case-detail-grid">
+                    <div class="case-detail-box">
+                      <div class="case-detail-label">Задача</div>
+                      <p class="case-detail-text">Разработать модульную библиотеку управления насосными станциями и уровнями для станции водоочистки ИНС-1, а также спроектировать безошибочную логику АВР на 2 ввода + ДГУ для контроллера EKF PRO-Logic.</p>
+                    </div>
+                    <div class="case-detail-box">
+                      <div class="case-detail-label">Платформа</div>
+                      <p class="case-detail-text">ОВЕН ПР102-24.2416.03.2 + модули ПРМ-24 (Owen Logic ST) и контроллеры EKF серии F100/F200 (PRO-Logic master).</p>
+                    </div>
+                    <div class="case-detail-box">
+                      <div class="case-detail-label">Что выполнено</div>
+                      <p class="case-detail-text">Для ИНС-1 написаны 7 ФБ (`fb_Filter`, `fb_Level3`, `fb_Level2`, `fb_Foam4`, `fb_Supervisor`, `fb_Pump`, `fb_ExtPermit`) с разносом пусков и контролем пены. Для EKF создан автомат состояний АВР с блокировкой по обратной связи, охлаждением ДГУ и энергонезависимыми уставками.</p>
+                    </div>
+                    <div class="case-detail-box">
+                      <div class="case-detail-label">Результат</div>
+                      <p class="case-detail-text">Передан исходный код с подробной инструкцией по обвязке блоков и таблицей из 10 проверочных сценариев симулятора для быстрой пусконаладки.</p>
+                    </div>
+                  </div>
+                  <div class="case-detail-foot">
+                    <a href="codesys-owen-ekf/" class="service-more">Подробнее о Codesys, ОВЕН и EKF →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -867,15 +1067,100 @@
     </div>
   </section>
 
-  <!-- ═══════════ 07 CONTACT ═══════════ -->
+  <!-- ═══════════ 07 FAQ ═══════════ -->
+  <section id="faq" class="section-block section-alt-a">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-tag">// 07 — Частые вопросы</div>
+          <h2 class="section-title">Ответы на вопросы перед стартом работ</h2>
+        </div>
+        <div class="section-num" aria-hidden="true">07</div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Что подготовить для оценки стоимости и сроков программирования или переноса ПЛК?</span>
+            <span class="faq-toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a-inner">
+              <div class="faq-a">
+                Достаточно пяти позиций: модели контроллера и модулей, описания алгоритма или ТЗ, перечня входов и выходов, существующего проекта и схем или фото шкафа. После первичного аудита фиксируем точную цену и сроки до начала работ.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Можно ли перенести программу с Siemens на Regul, ОВЕН или Codesys автоматически?</span>
+            <span class="faq-toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a-inner">
+              <div class="faq-a">
+                Автоматического конвертера между платформами не существует. Языки МЭК 61131-3 (FBD, LAD, ST) позволяют воспроизвести логику техпроцесса, но конфигурацию оборудования, адресацию, обмен по Modbus RTU/TCP или Profinet, экраны оператора, аварии и уставки нужно собирать и проверять вручную.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Восстанавливаете ли вы алгоритм, если исходный проект ПЛК утерян?</span>
+            <span class="faq-toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a-inner">
+              <div class="faq-a">
+                Да. Если исходников нет, алгоритм восстанавливается по работе действующего оборудования, электрическим схемам шкафа, проекту панели оператора и списку сигналов. Мы работаем строго легально и не занимаемся подбором или обходом парольной защиты.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Как проходит тестирование и пусконаладка при удалённой работе?</span>
+            <span class="faq-toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a-inner">
+              <div class="faq-a">
+                До выезда или остановки оборудования программа проверяется на стенде или в эмуляции по всем рабочим и аварийным сценариям. Пусконаладку выполняем удалённо по всей России через защищённое соединение с ноутбуком на объекте либо с выездом по согласованию.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Что остаётся у заказчика после завершения работ?</span>
+            <span class="faq-toggle" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a-inner">
+              <div class="faq-a">
+                Передаём открытый исходный код с комментариями и понятными именами переменных, описание алгоритма, таблицу входов и выходов, схемы EPLAN Electric P8 (если включены в проект) и инструкцию для эксплуатации. Привязки к исполнителю нет.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 08 CONTACT ═══════════ -->
   <section id="contact" class="section-block section-alt-c">
     <div class="container">
       <div class="section-header reveal">
         <div>
-          <div class="section-tag">// 07 — Контакты</div>
+          <div class="section-tag">// 08 — Контакты</div>
           <h2 class="section-title">Обсудить задачу</h2>
         </div>
-        <div class="section-num" aria-hidden="true">07</div>
+        <div class="section-num" aria-hidden="true">08</div>
       </div>
 
       <div class="contact-cards">
@@ -890,7 +1175,7 @@
           <div class="contact-card-value">
             <a href="mailto:tretyakov@m8082848.ru">tretyakov@m8082848.ru</a>
           </div>
-          <button type="button" class="copy-mini-btn" data-copy="tretyakov@m8082848.ru" data-copy-msg="Email скопирован">Скопировать</button>
+          <button type="button" class="copy-mini-btn" data-copy="tretyakov@m8082848.ru" data-copy-msg="Email скопирован" data-goal="copy_email">Скопировать</button>
         </div>
 
         <div class="contact-card reveal">
@@ -903,7 +1188,18 @@
           <div class="contact-card-value">
             <a href="tel:+79222094545">+7 (922) 209-45-45</a>
           </div>
-          <button type="button" class="copy-mini-btn" data-copy="+79222094545" data-copy-msg="Телефон скопирован">Скопировать</button>
+          <button type="button" class="copy-mini-btn" data-copy="+79222094545" data-copy-msg="Телефон скопирован" data-goal="copy_phone">Скопировать</button>
+        </div>
+
+        <div class="contact-card reveal">
+          <div class="contact-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div class="contact-card-label">Мессенджер MAX</div>
+          <div class="contact-card-value">Бизнес-профиль ТЕХНО.Core</div>
+          <a href="https://max.ru/id660405199942_biz" target="_blank" rel="noopener" class="copy-mini-btn" style="text-decoration:none;">Написать в MAX</a>
         </div>
 
         <div class="contact-card reveal">
@@ -931,7 +1227,7 @@
 
       <div class="contact-cta reveal">
         <div>
-          <h3 class="contact-cta-title">Для первичной оценки пришлите на почту</h3>
+          <h3 class="contact-cta-title">Для первичной оценки пришлите на почту или в MAX</h3>
           <ul class="contact-cta-list">
             <li>Модель контроллера и модулей</li>
             <li>Описание алгоритма или ТЗ</li>
@@ -939,7 +1235,55 @@
             <li>Существующий проект или фото шкафа</li>
           </ul>
         </div>
-        <a href="mailto:tretyakov@m8082848.ru?subject=%D0%9E%D1%86%D0%B5%D0%BD%D0%BA%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0%20%D0%9F%D0%9B%D0%9A%20%E2%80%94%20%D0%A2%D0%95%D0%A5%D0%9D%D0%9E.Core" class="btn-primary">Написать на почту</a>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="mailto:tretyakov@m8082848.ru?subject=%D0%9E%D1%86%D0%B5%D0%BD%D0%BA%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0%20%D0%9F%D0%9B%D0%9A%20%E2%80%94%20%D0%A2%D0%95%D0%A5%D0%9D%D0%9E.Core" class="btn-primary">Написать на почту</a>
+          <a href="https://max.ru/id660405199942_biz" target="_blank" rel="noopener" class="btn-max">Написать в MAX</a>
+        </div>
+      </div>
+
+      <div class="lead-form-card reveal">
+        <div class="lead-form-head">
+          <div>
+            <h3 class="lead-form-title">Быстрая заявка на оценку задачи</h3>
+            <p class="lead-form-sub">Опишите задачу и укажите контакт — оценим объём работ бесплатно.</p>
+          </div>
+        </div>
+        <form class="lead-form" data-page="Главная" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="leadName">Имя / предприятие</label>
+              <input id="leadName" name="name" type="text" placeholder="Например, Иван, главный инженер">
+            </div>
+            <div class="form-field">
+              <label for="leadContact">Телефон или Email</label>
+              <input id="leadContact" name="contact" type="text" required placeholder="+7 ... или почта">
+            </div>
+            <div class="form-field">
+              <label for="leadPlatform">Платформа ПЛК</label>
+              <select id="leadPlatform" name="platform">
+                <option value="Перенос с Siemens">Перенос с Siemens (STEP 7 / TIA Portal)</option>
+                <option value="Regul / Astra.IDE">Regul RX (Astra.IDE)</option>
+                <option value="Siemens TIA Portal">Siemens TIA Portal / STEP 7</option>
+                <option value="Codesys 3.5 / ОВЕН / EKF">Codesys 3.5 / ОВЕН / EKF PRO-Logic</option>
+                <option value="Восстановление без исходников">Восстановление алгоритма без исходников</option>
+                <option value="HMI / SCADA / EPLAN">HMI / SCADA или схемы EPLAN P8</option>
+              </select>
+            </div>
+            <div class="form-field form-field-full">
+              <label for="leadMessage">Краткое описание задачи</label>
+              <textarea id="leadMessage" name="message" required placeholder="Модель контроллера, что нужно разработать или перенести, есть ли схемы и исходный проект"></textarea>
+            </div>
+          </div>
+          <label class="form-checkbox">
+            <input type="checkbox" name="consent" checked required>
+            <span>Согласен на обработку персональных данных в соответствии с <a href="privacy/">политикой конфиденциальности</a>.</span>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Отправить заявку</button>
+            <a href="https://max.ru/id660405199942_biz" target="_blank" rel="noopener" class="btn-max">Открыть чат MAX</a>
+          </div>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
       </div>
 
       <div class="requisites reveal">
@@ -948,7 +1292,7 @@
             <span class="requisites-header-dot" aria-hidden="true"></span>
             <span class="requisites-header-title">// Реквизиты</span>
           </div>
-          <button type="button" class="copy-mini-btn" data-copy="ООО «Технологическое ядро», ИНН 6686167883, КПП 668601001, ОГРН 1256600025637, 620143, г. Екатеринбург, ул. Уральских Рабочих, д. 49" data-copy-msg="Реквизиты скопированы">Скопировать реквизиты</button>
+          <button type="button" class="copy-mini-btn" data-copy="ООО «Технологическое ядро», ИНН 6686167883, КПП 668601001, ОГРН 1256600025637, 620143, г. Екатеринбург, ул. Уральских Рабочих, д. 49" data-copy-msg="Реквизиты скопированы" data-goal="copy_requisites">Скопировать реквизиты</button>
         </div>
         <div class="requisites-grid">
           <div class="req-item">
@@ -975,20 +1319,35 @@
 
 <!-- ═══════════ FOOTER ═══════════ -->
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <a class="nav-logo footer-logo" href="#hero" aria-label="ТЕХНО.Core — Наверх">
-      <span class="logo-pair">
-        <picture class="logo-light-theme">
-          <source srcset="img/logo-light.webp" type="image/webp">
-          <img class="logo-img" src="img/logo-light.png" alt="ТЕХНО.Core">
-        </picture>
-        <picture class="logo-dark-theme">
-          <source srcset="img/logo-dark.webp" type="image/webp">
-          <img class="logo-img" src="img/logo-dark.png" alt="ТЕХНО.Core">
-        </picture>
-      </span>
-    </a>
-    <div class="footer-copy">© 2026 ООО «Технологическое ядро» · ТЕХНО.Core</div>
+  <div class="container">
+    <div class="footer-top">
+      <a class="nav-logo footer-logo" href="#hero" aria-label="ТЕХНО.Core — Наверх">
+        <span class="logo-pair">
+          <picture class="logo-light-theme">
+            <source srcset="img/logo-light.webp" type="image/webp">
+            <img class="logo-img" src="img/logo-light.png" alt="ТЕХНО.Core">
+          </picture>
+          <picture class="logo-dark-theme">
+            <source srcset="img/logo-dark.webp" type="image/webp">
+            <img class="logo-img" src="img/logo-dark.png" alt="ТЕХНО.Core">
+          </picture>
+        </span>
+      </a>
+      <nav class="footer-nav" aria-label="Направления и документы">
+        <a href="migration-siemens/">Перенос с Siemens</a>
+        <a href="regul-astra-ide/">Regul / Astra.IDE</a>
+        <a href="siemens-tia-portal/">Siemens TIA Portal</a>
+        <a href="plc-recovery/">Восстановление ПЛК</a>
+        <a href="codesys-owen-ekf/">Codesys · ОВЕН · EKF</a>
+        <a href="hmi-scada/">HMI / SCADA</a>
+        <a href="eplan-schemes/">Схемы EPLAN P8</a>
+        <a href="privacy/">Политика ПДн</a>
+      </nav>
+    </div>
+    <div class="footer-inner">
+      <div class="footer-copy">© 2026 ООО «Технологическое ядро» · ТЕХНО.Core</div>
+      <div class="footer-copy">ИНН 6686167883 · г. Екатеринбург · <a href="mailto:tretyakov@m8082848.ru">tretyakov@m8082848.ru</a></div>
+    </div>
   </div>
 </footer>
 
@@ -1003,6 +1362,13 @@
     </div>
   </div>
   <div class="lightbox-stage" id="lightboxStage"></div>
+</div>
+
+<div class="cookie-bar" id="cookieBar" role="region" aria-label="Уведомление об использовании cookies">
+  <div class="cookie-bar-text">
+    Сайт использует файлы cookie и веб-аналитику для корректной работы и оценки посещаемости. Подробнее в <a href="privacy/">политике конфиденциальности</a>.
+  </div>
+  <button type="button" class="copy-mini-btn" id="cookieAccept">Понятно</button>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
