@@ -14,7 +14,9 @@
       const found = {};
       UTM_KEYS.forEach((k) => {
         const val = params.get(k);
-        if (val) found[k] = val;
+        if (val && !val.includes('{') && !val.includes('}')) {
+          found[k] = val;
+        }
       });
       if (Object.keys(found).length > 0) {
         sessionStorage.setItem('tc_utm', JSON.stringify(found));
