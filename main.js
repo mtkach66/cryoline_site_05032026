@@ -335,24 +335,39 @@
   });
 
   // ── ANALYTICS GOALS ────────────────────────────────────────────────────
-  document.querySelectorAll('a[href^="tel:"]').forEach((a) => {
-    a.addEventListener('click', () => trackGoal('click_phone'));
-  });
-  document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
-    a.addEventListener('click', () => trackGoal('click_email'));
-  });
-  document.querySelectorAll('a[href*="max.ru"]').forEach((a) => {
-    a.addEventListener('click', () => trackGoal('click_max'));
-  });
+  function bindAnalyticsLinks(scope) {
+    const rootEl = scope || document;
+    rootEl.querySelectorAll('a[href^="tel:"]').forEach((a) => {
+      a.addEventListener('click', () => trackGoal('click_phone'));
+    });
+    rootEl.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+      a.addEventListener('click', () => trackGoal('click_email'));
+    });
+    rootEl.querySelectorAll('a[href*="max.ru"]').forEach((a) => {
+      a.addEventListener('click', () => trackGoal('click_max'));
+    });
+  }
 
-  const prevJivoOpen = window.jivo_onOpen;
-  window.jivo_onOpen = function () {
-    trackGoal('jivo_open');
-    if (typeof prevJivoOpen === 'function') prevJivoOpen();
-  };
+  bindAnalyticsLinks(document);
 
   // ── LEAD FORM ──────────────────────────────────────────────────────────
-  document.querySelectorAll('.lead-form').forEach((form) => {
+  function ensureHoneypot(form) {
+    if (form.querySelector('[name="website"]')) return;
+    const hp = document.createElement('input');
+    hp.type = 'text';
+    hp.name = 'website';
+    hp.className = 'tc-hp';
+    hp.tabIndex = -1;
+    hp.autocomplete = 'off';
+    hp.setAttribute('aria-hidden', 'true');
+    form.appendChild(hp);
+  }
+
+  function bindLeadForm(form) {
+    if (!form || form.dataset.tcBound === '1') return;
+    form.dataset.tcBound = '1';
+    ensureHoneypot(form);
+
     const statusBox = form.querySelector('.form-status');
     const submitBtn = form.querySelector('button[type="submit"]');
 
@@ -443,7 +458,142 @@
       anchor.click();
       document.body.removeChild(anchor);
     });
-  });
+  }
+
+  document.querySelectorAll('.lead-form').forEach(bindLeadForm);
+
+  // ── FLOATING LEAD WIDGET (EMAIL + MAX) ─────────────────────────────────
+  function detectDefaultPlatform() {
+    const p = window.location.pathname || '/';
+    if (p.includes('migration-siemens')) return 'Перенос с Siemens';
+    if (p.includes('regul-astra-ide')) return 'Regul / Astra.IDE';
+    if (p.includes('siemens-tia-portal')) return 'Siemens TIA Portal';
+    if (p.includes('codesys-owen-ekf')) return 'Codesys 3.5 / ОВЕН / EKF';
+    if (p.includes('plc-recovery')) return 'Восстановление без исходников';
+    if (p.includes('hmi-scada') || p.includes('eplan-schemes')) return 'HMI / SCADA / EPLAN';
+    return 'Перенос с Siemens';
+  }
+
+  function mountLeadWidget() {
+    if (!document.body || document.getElementById('tcChatFab')) return;
+
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.id = 'tcChatFab';
+    fab.className = 'tc-chat-fab';
+    fab.setAttribute('aria-expanded', 'false');
+    fab.setAttribute('aria-controls', 'tcChatPanel');
+    fab.innerHTML =
+      '<span class="tc-chat-fab-dot" aria-hidden="true"></span>' +
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>' +
+      '</svg>' +
+      '<span>Написать инженеру</span>';
+
+    const panel = document.createElement('aside');
+    panel.id = 'tcChatPanel';
+    panel.className = 'tc-chat-panel';
+    panel.setAttribute('aria-hidden', 'true');
+    panel.setAttribute('aria-label', 'Форма обратной связи');
+
+    const pageLabel = `Виджет — ${document.title || 'Главная'}`;
+    panel.innerHTML =
+      '<div class="tc-chat-head">' +
+        '<div>' +
+          '<div class="tc-chat-title">Связаться с инженером</div>' +
+          '<div class="tc-chat-sub">Заявка сразу придёт на почту и в MAX</div>' +
+        '</div>' +
+        '<button type="button" class="tc-chat-close" aria-label="Закрыть форму">&times;</button>' +
+      '</div>' +
+      '<div class="tc-chat-body">' +
+        `<form class="lead-form" data-page="${pageLabel.replace(/"/g, '&quot;')}" novalidate>` +
+          '<div class="form-grid">' +
+            '<div class="form-field">' +
+              '<label for="tcWidgetName">Имя / предприятие</label>' +
+              '<input id="tcWidgetName" name="name" type="text" placeholder="Например, Иван, главный инженер">' +
+            '</div>' +
+            '<div class="form-field">' +
+              '<label for="tcWidgetContact">Телефон или Email</label>' +
+              '<input id="tcWidgetContact" name="contact" type="text" required placeholder="+7 ... или почта">' +
+            '</div>' +
+            '<div class="form-field">' +
+              '<label for="tcWidgetPlatform">Платформа ПЛК</label>' +
+              '<select id="tcWidgetPlatform" name="platform">' +
+                '<option value="Перенос с Siemens">Перенос с Siemens (STEP 7 / TIA Portal)</option>' +
+                '<option value="Regul / Astra.IDE">Regul RX (Astra.IDE)</option>' +
+                '<option value="Siemens TIA Portal">Siemens TIA Portal / STEP 7</option>' +
+                '<option value="Codesys 3.5 / ОВЕН / EKF">Codesys 3.5 / ОВЕН / EKF PRO-Logic</option>' +
+                '<option value="Восстановление без исходников">Восстановление алгоритма без исходников</option>' +
+                '<option value="HMI / SCADA / EPLAN">HMI / SCADA или схемы EPLAN P8</option>' +
+              '</select>' +
+            '</div>' +
+            '<div class="form-field">' +
+              '<label for="tcWidgetMessage">Краткое описание задачи</label>' +
+              '<textarea id="tcWidgetMessage" name="message" required placeholder="Модель контроллера, что нужно разработать или перенести"></textarea>' +
+            '</div>' +
+          '</div>' +
+          '<label class="form-checkbox">' +
+            '<input type="checkbox" name="consent" checked>' +
+            '<span>Согласен с <a href="/privacy/">политикой обработки персональных данных</a></span>' +
+          '</label>' +
+          '<div class="form-actions">' +
+            '<button type="submit" class="btn-primary">Отправить заявку</button>' +
+          '</div>' +
+          '<div class="form-status" aria-live="polite"></div>' +
+        '</form>' +
+      '</div>' +
+      '<div class="tc-chat-foot">' +
+        '<span>Прямая связь:</span>' +
+        '<a href="https://max.ru/id660405199942_biz" target="_blank" rel="noopener">MAX</a>' +
+        '<a href="mailto:tretyakov@m8082848.ru">tretyakov@m8082848.ru</a>' +
+        '<a href="tel:+79222094545">+7 (922) 209-45-45</a>' +
+      '</div>';
+
+    document.body.appendChild(fab);
+    document.body.appendChild(panel);
+
+    const platformSelect = panel.querySelector('#tcWidgetPlatform');
+    if (platformSelect) platformSelect.value = detectDefaultPlatform();
+
+    const closeBtn = panel.querySelector('.tc-chat-close');
+    const widgetForm = panel.querySelector('.lead-form');
+    bindAnalyticsLinks(panel);
+    bindLeadForm(widgetForm);
+
+    function setOpen(next) {
+      panel.classList.toggle('open', next);
+      panel.setAttribute('aria-hidden', String(!next));
+      fab.setAttribute('aria-expanded', String(next));
+      if (next) {
+        const contactInput = panel.querySelector('[name="contact"]');
+        if (contactInput) setTimeout(() => contactInput.focus(), 60);
+      }
+    }
+
+    fab.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(!panel.classList.contains('open'));
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => setOpen(false));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && panel.classList.contains('open')) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!panel.classList.contains('open')) return;
+      if (!panel.contains(e.target) && !fab.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+  }
+
+  mountLeadWidget();
 
   // ── COOKIE NOTICE ──────────────────────────────────────────────────────
   const cookieBar = document.getElementById('cookieBar');
